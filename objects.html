@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit: object studies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c5462b'/%3E%3Ccircle cx='32' cy='34' r='17' fill='none' stroke='%23FBF8F0' stroke-width='4'/%3E%3Ccircle cx='32' cy='15' r='7' fill='%23F0B75B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f1e8;--paper:#fcfaf4;--tint:#ece8db;--ink:#1b1f1d;--muted:#6c6a61;--accent:#c5462b;--gold:#e8a94c;--coral:#e4572e;--line:rgba(27,31,29,.12);--serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:40px 24px 80px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+h1{font:400 44px/1 var(--serif)}
+h1 em{font-style:italic;color:var(--accent)}
+header p{font:400 13px/1.5 var(--mono);color:var(--muted);max-width:44ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.study{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 26px 24px;display:grid;gap:0}
+.stage{height:360px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(closest-side at 50% 42%,rgba(232,169,76,.14),transparent 72%)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;border-top:1px solid var(--line);margin-top:16px}
+.meta h2{font:400 26px/1.05 var(--serif)}
+.meta .tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.meta p{font-size:14px;color:var(--muted);margin-top:6px;max-width:44ch}
+.hint{font:400 11px/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:12px}
+
+/* A: seal */
+.seal{width:290px;height:290px;position:relative;cursor:grab;touch-action:none;user-select:none}
+.seal:active{cursor:grabbing}
+.seal svg{width:100%;height:100%;display:block;transform-origin:50% 50%}
+.seal .press{position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 40px -18px rgba(27,31,29,.45)}
+
+/* B: cube */
+.cube-stage{width:260px;height:260px;perspective:900px;cursor:grab;touch-action:none;user-select:none}
+.cube-stage:active{cursor:grabbing}
+.cube{width:190px;height:190px;position:relative;transform-style:preserve-3d;margin:35px auto;transition:none}
+.face{position:absolute;inset:0;border:1px solid rgba(27,31,29,.18);border-radius:18px;display:grid;place-items:center;text-align:center;padding:16px;backface-visibility:hidden;box-shadow:inset 0 0 40px rgba(27,31,29,.06)}
+.face span.k{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.face b{font:400 34px/1 var(--serif);display:block;margin-top:8px}
+.face small{font:400 12px/1.4 var(--mono);color:var(--muted);display:block;margin-top:8px}
+.f-front{background:#fcfaf4;transform:translateZ(95px)}
+.f-right{background:var(--accent);color:var(--paper);transform:rotateY(90deg) translateZ(95px)}
+.f-right .k,.f-right small{color:rgba(252,250,244,.65)}
+.f-back{background:#f1e9d8;transform:rotateY(180deg) translateZ(95px)}
+.f-left{background:var(--gold);transform:rotateY(-90deg) translateZ(95px)}
+.f-left .k,.f-left small{color:rgba(27,31,29,.65)}
+.f-top{background:#f3e6cf;transform:rotateX(90deg) translateZ(95px)}
+.f-bottom{background:var(--ink);color:var(--paper);transform:rotateX(-90deg) translateZ(95px)}
+.f-bottom .k,.f-bottom small{color:rgba(252,250,244,.6)}
+
+/* C: coin */
+.coin-stage{width:280px;height:280px;perspective:1000px;cursor:grab;touch-action:none;user-select:none}
+.coin{width:230px;height:230px;position:relative;transform-style:preserve-3d;margin:25px auto}
+.coin .side{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden}
+.coin .front{transform:translateZ(9px);background:radial-gradient(circle at 34% 28%,#ffe6b0,#e8a94c 46%,#c07f28 78%,#9a611c);box-shadow:inset 0 0 0 2px rgba(27,31,29,.15),inset 0 4px 14px rgba(255,255,255,.35),0 22px 40px -20px rgba(27,31,29,.55)}
+.coin .back{transform:rotateY(180deg) translateZ(9px);background:radial-gradient(circle at 34% 28%,#ffe9dd,#c5462b 54%,#8f2f19 84%,#5a1a0c);box-shadow:inset 0 0 0 2px rgba(10,20,70,.4),0 22px 40px -20px rgba(27,31,29,.55)}
+.coin svg{width:100%;height:100%;display:block}
+.edge{position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,#b47a2c 0 3px,#e3a64c 3px 5px,#8f5a1c 5px 7px);transform:translateZ(0)}
+
+/* D: halftone */
+.halftone{width:300px;height:300px;position:relative;cursor:crosshair}
+.halftone canvas{width:100%;height:100%;display:block}
+.halftone .cap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Orbit, <em>object studies</em></h1></div>
+  <p>Four visual anchors for the hero. Pick one, or mix: each can carry the four services as satellites, tabs or faces.</p>
+</header>
+<div class="grid">
+
+  <!-- A -->
+  <section class="study">
+    <div class="stage">
+      <div class="seal" id="seal" aria-label="Orbital seal">
+        <svg id="sealsvg" viewBox="0 0 300 300" aria-hidden="true"></svg>
+        <div class="press"></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><span class="tag">A · Source seal</span><h2>The stamp of record</h2><p>A guilloche engraving like on a banknote or passport. Rotates on drag, presses on click. Says: this brand is the source of record.</p></div>
+    </div>
+    <span class="hint" style="justify-self:end">Drag to turn · click to stamp</span>
+  </section>
+
+  <!-- B -->
+  <section class="study">
+    <div class="stage">
+      <div class="cube-stage" id="cubeStage">
+        <div class="cube" id="cube">
+          <div class="face f-front"><div><span class="k">01</span><b>The question</b><small>What clients ask</small></div></div>
+          <div class="face f-right"><div><span class="k">02</span><b>The answer</b><small>Who gets named</small></div></div>
+          <div class="face f-back"><div><span class="k">03</span><b>The source</b><small>Where it comes from</small></div></div>
+          <div class="face f-left"><div><span class="k">04</span><b>You</b><small>In the answer</small></div></div>
+          <div class="face f-top"><div><span class="k">Orbit</span><b style="font-size:30px">Orbit</b></div></div>
+          <div class="face f-bottom"><div><span class="k">Book</span><b style="font-size:26px">30 min</b></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><span class="tag">B · Answer cube</span><h2>One story, four sides</h2><p>Drag to turn. Four faces carry the narrative: question, answer, source, you. Familiar to anyone who liked the Tivikov cube.</p></div>
+    </div>
+    <span class="hint" style="justify-self:end">Drag to turn</span>
+  </section>
+
+  <!-- C -->
+  <section class="study">
+    <div class="stage">
+      <div class="coin-stage" id="coinStage">
+        <div class="coin" id="coin">
+          <div class="edge"></div>
+          <div class="side front"><svg viewBox="0 0 230 230" id="coinfront"></svg></div>
+          <div class="side back"><svg viewBox="0 0 230 230" id="coinback"></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><span class="tag">C · The record coin</span><h2>Coin of the realm</h2><p>A gold coin with a real edge that flips on drag. A nod to Greek coinage and a plain promise: we put your name on the record.</p></div>
+    </div>
+    <span class="hint" style="justify-self:end">Drag to flip</span>
+  </section>
+
+  <!-- D -->
+  <section class="study">
+    <div class="stage">
+      <div class="halftone"><canvas id="ht" aria-label="Halftone source disc"></canvas><span class="cap">0 of 10 answers cite you</span></div>
+    </div>
+    <div class="meta">
+      <div><span class="tag">D · Halftone disc</span><h2>Dots that become a source</h2><p>Print-like dot matrix where density builds an orb and a bright gap marks the missing mention. Cursor moves the light; dots breathe.</p></div>
+    </div>
+    <span class="hint" style="justify-self:end">Move the cursor</span>
+  </section>
+
+</div>
+</div>
+<script>
+/* ---------- A: seal ---------- */
+(function(){
+  var svg=document.getElementById('sealsvg');var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  // guilloche rosette: r = R + a*sin(k*theta)
+  var R=118,a=7,k=24,pts=[];
+  for(var i=0;i<=720;i++){var t=i/720*Math.PI*2;var r=R+a*Math.sin(k*t);pts.push([150+r*Math.cos(t),150+r*Math.sin(t)])}
+  svg.appendChild(el('circle',{cx:150,cy:150,r:140,fill:'#fcfaf4',stroke:'#1b1f1d','stroke-width':1.5}));
+  svg.appendChild(el('circle',{cx:150,cy:150,r:137,fill:'none',stroke:'#e8a94c','stroke-width':3}));
+  var d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L')+'Z';
+  svg.appendChild(el('path',{d:d,fill:'none',stroke:'#c5462b','stroke-width':1.1,opacity:.85}));
+  var pts2=[];for(var i=0;i<=720;i++){var t=i/720*Math.PI*2;var r=R-10+5*Math.sin(-k*2*t);pts2.push([150+r*Math.cos(t),150+r*Math.sin(t)])}
+  svg.appendChild(el('path',{d:'M'+pts2.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L')+'Z',fill:'none',stroke:'#e8a94c','stroke-width':1.2}));
+  svg.appendChild(el('circle',{cx:150,cy:150,r:88,fill:'#fcfaf4',stroke:'#1b1f1d','stroke-width':1.5}));
+  // circular text
+  var defs=el('defs',{});var path=el('path',{id:'txtcirc',d:'M150 150 m-104 0 a104 104 0 1 1 208 0 a104 104 0 1 1 -208 0'});defs.appendChild(path);svg.appendChild(defs);
+  function textRing(str,off,size,color,ls){var tx=el('text',{fill:color,'font-family':'IBM Plex Mono, monospace','font-size':size,'letter-spacing':ls,'font-weight':500});var tp=el('textPath',{href:'#txtcirc',startOffset:off});tp.textContent=str;tx.appendChild(tp);svg.appendChild(tx)}
+  textRing('ORBIT · SOURCE OF RECORD · AI VISIBILITY · DIGITAL PR · ', '3%', 11.5, '#1b1f1d', 2.2);
+  // centre orbit glyph
+  svg.appendChild(el('circle',{cx:150,cy:150,r:44,fill:'#c5462b'}));
+  svg.appendChild(el('ellipse',{cx:150,cy:150,rx:62,ry:20,fill:'none',stroke:'#e8a94c','stroke-width':4,transform:'rotate(-24 150 150)'}));
+  svg.appendChild(el('circle',{cx:204,cy:126,r:7,fill:'#fcfaf4'}));
+  svg.appendChild(el('circle',{cx:150,cy:150,r:12,fill:'#fcfaf4'}));
+  var ang=0,targ=0,elv=document.getElementById('seal');
+  function tick(){ang+=(targ-ang)*.1;svg.style.transform='rotate('+ang+'deg)';requestAnimationFrame(tick)}
+  var drag=false,lx=0;
+  elv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;elv.setPointerCapture(e.pointerId)});
+  elv.addEventListener('pointermove',function(e){if(drag){targ+=(e.clientX-lx)*.9;lx=e.clientX}});
+  elv.addEventListener('pointerup',function(){drag=false});
+  elv.addEventListener('click',function(){elv.animate([{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){tick()}
+})();
+
+/* ---------- B: cube ---------- */
+(function(){
+  var st=document.getElementById('cubeStage'),cube=document.getElementById('cube');
+  var rx=-24,ry=-32,trx=rx,try_=ry,drag=false,lx=0,ly=0,vel=0,auto=true;
+  function apply(){cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
+  st.addEventListener('pointerdown',function(e){drag=true;auto=false;lx=e.clientX;ly=e.clientY;st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;trx=Math.max(-70,Math.min(70,trx-dy*.6));try_+=dx*.6;vel=dx*.3});
+  st.addEventListener('pointerup',function(){drag=false});
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function tick(){if(!drag){if(auto&&!reduce){try_+=.18}else{try_+=vel;vel*=.94}}rx+=(trx-rx)*.12;ry+=(try_-ry)*.14;apply();requestAnimationFrame(tick)}
+  apply();tick();
+})();
+
+/* ---------- C: coin ---------- */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  var f=document.getElementById('coinfront'),b=document.getElementById('coinback');
+  function ring(svg,id,r){var defs=el('defs',{});defs.appendChild(el('path',{id:id,d:'M115 115 m-'+r+' 0 a'+r+' '+r+' 0 1 1 '+(r*2)+' 0 a'+r+' '+r+' 0 1 1 -'+r*2+' 0'}));svg.appendChild(defs);return defs}
+  ring(f,'cr',78);
+  f.appendChild(el('circle',{cx:115,cy:115,r:104,fill:'none',stroke:'#8f5a1c','stroke-width':2}));
+  f.appendChild(el('circle',{cx:115,cy:115,r:96,fill:'none',stroke:'#8f5a1c','stroke-width':1}));
+  var t1=el('text',{fill:'#5e3d10','font-family':'IBM Plex Mono, monospace','font-size':12,'letter-spacing':3,'font-weight':500});
+  var tp1=el('textPath',{href:'#cr',startOffset:'4%'});tp1.textContent='ORBIT · SOURCE OF RECORD · MMXXVI · ';t1.appendChild(tp1);f.appendChild(t1);
+  f.appendChild(el('circle',{cx:115,cy:115,r:52,fill:'#c5462b'}));
+  f.appendChild(el('ellipse',{cx:115,cy:115,rx:74,ry:24,fill:'none',stroke:'#fcfaf4','stroke-width':5,transform:'rotate(-24 115 115)'}));
+  f.appendChild(el('circle',{cx:179,cy:87,r:8,fill:'#8f5a1c'}));
+  f.appendChild(el('circle',{cx:115,cy:115,r:13,fill:'#fcfaf4'}));
+  // back
+  ring(b,'br',78);
+  b.appendChild(el('circle',{cx:115,cy:115,r:104,fill:'none',stroke:'rgba(252,250,244,.5)','stroke-width':2}));
+  b.appendChild(el('circle',{cx:115,cy:115,r:96,fill:'none',stroke:'rgba(252,250,244,.35)','stroke-width':1}));
+  var t2=el('text',{fill:'rgba(252,250,244,.75)','font-family':'IBM Plex Mono, monospace','font-size':11,'letter-spacing':2.4,'font-weight':500});
+  var tp2=el('textPath',{href:'#br',startOffset:'6%'});tp2.textContent='THE QUESTION · THE ANSWER · THE SOURCE · ';t2.appendChild(tp2);b.appendChild(t2);
+  b.appendChild(el('text',{x:115,y:108,'text-anchor':'middle',fill:'#fcfaf4','font-family':'Instrument Serif, Georgia, serif','font-size':52}));
+  b.lastChild.textContent='O';
+  b.appendChild(el('circle',{cx:115,cy:146,r:6,fill:'#e8a94c'}));
+  // motion
+  var st=document.getElementById('coinStage'),coin=document.getElementById('coin');
+  var ry=0,try_=0,drag=false,lx=0,auto=true,vel=0;
+  st.addEventListener('pointerdown',function(e){drag=true;auto=false;lx=e.clientX;st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;try_+=dx*.8;vel=dx*.3});
+  st.addEventListener('pointerup',function(){drag=false});
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function tick(){
+    if(!drag){if(auto&&!reduce){ry+=.5}else{try_+=vel;vel*=.95}}
+    ry+=(try_-ry)*.14;
+    coin.style.transform='rotateX(-10deg) rotateY('+ry+'deg)';
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ---------- D: halftone disc ---------- */
+(function(){
+  var cv=document.getElementById('ht');if(!cv)return;var ctx=cv.getContext('2d');
+  var dpr=Math.min(devicePixelRatio||1,2);var S=300;cv.width=S*dpr;cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var mx=0.5,my=0.5,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
+  cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+  function draw(){
+    t+= reduce?0:0.012;
+    ctx.clearRect(0,0,S,S);
+    var c=S/2,R=S*0.4;
+    var step=7.2;
+    for(var y=0;y<S;y+=step){
+      for(var x=0;x<S;x+=step){
+        var dx=x-c,dy=y-c,d=Math.sqrt(dx*dx+dy*dy)/R;
+        if(d>1.08)continue;
+        var ang=Math.atan2(dy,dx);
+        // swirl near edges, calm near centre
+        var swirl=Math.sin(ang*3+t*2)*Math.max(0,d-0.25)*0.18;
+        var ring=Math.sin(d*16-t*2)*0.12;
+        // missing wedge: a slice with no dots = uncited mention
+        var wedge=Math.abs(Math.atan2(dy,dx)-(-0.6+Math.sin(t*0.6)*0.08));
+        var gap= wedge<0.22 && d>0.18 ? 0 : 1;
+        var density=Math.max(0,Math.min(1,(1.05-d)*(0.9+ring+swirl)));
+        var light=1-Math.min(1,Math.sqrt((x-mx*S)*(x-mx*S)+(y-my*S)*(y-my*S))/(S*0.55));
+        var r=(1.6+density*2.6+light*0.8)*gap;
+        if(r<0.4)continue;
+        ctx.beginPath();ctx.arc(x+dx*swirl*6,y+dy*swirl*6,r,0,7);
+        ctx.fillStyle= d>0.86 ? '#e8a94c' : '#1b1f1d';
+        ctx.globalAlpha=0.28+density*0.65*gap;
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+    // satellite dot on ring
+    var sa=-0.6+t*0.6;var sx=c+Math.cos(sa)*R*0.92,sy=c+Math.sin(sa)*R*0.92;
+    ctx.beginPath();ctx.arc(sx,sy,7,0,7);ctx.fillStyle='#c5462b';ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
