@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" data-theme="archive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit: AI visibility and digital PR agency</title>
+<meta name="description" content="Orbit tests the questions your clients ask ChatGPT and other AI assistants, shows where your business is missing, and gets you cited.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orbit: AI visibility and digital PR agency">
+<meta property="og:description" content="When people ask AI for a business like yours, is your name in the answer?">
+<meta property="og:site_name" content="Orbit">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23111' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='3' fill='%23d6401e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Orbit","description":"Digital PR and AI visibility agency. We test the questions clients ask AI assistants, show where a business is missing, and get it cited.","founder":{"@type":"Person","name":"Xenia"},"knowsLanguage":["en","el"]}
+</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('orbit-theme');if(t&&['archive','editorial','machine'].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* palette: three single-look directions switched on <html data-theme> */
+:root{
+  --paper:#ffffff; --ink:#111111; --muted:#6e6a5f; --accent:#c9391a; --line:#e2ded3;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --fs-body:17px; --fs-lead:21px; --fs-h1:clamp(38px,6vw,84px); --fs-h2:clamp(28px,4vw,52px);
+  --pad:clamp(20px,5vw,72px);
+  --rail:0px;
+}
+[data-theme="editorial"]{
+  --paper:#f4eee1; --ink:#1c1a16; --muted:#6b6457; --accent:#7a2e1f; --line:#d8cfbc;
+  --display:"Source Serif 4",Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --fs-body:19px; --fs-lead:24px;
+}
+[data-theme="machine"]{
+  --paper:#0e1420; --ink:#e8edf5; --muted:#a3b2c8; --accent:#58a6ff; --line:#243247;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --fs-body:16px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:var(--fs-body)/1.55 var(--body);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--paper)}
+::placeholder{color:var(--muted);opacity:1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:10px var(--pad);background:var(--paper);border-bottom:1px solid var(--line)}
+.logo{font:600 26px/1 var(--display);letter-spacing:-.02em;text-decoration:none;padding:8px 0}
+[data-theme="editorial"] .logo{font-style:italic;font-weight:400;font-size:30px}
+.nav{display:flex;gap:22px;margin-left:auto;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;border-bottom:1px solid transparent;padding:10px 0}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink)}
+.top-cta{font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);white-space:nowrap}
+.top-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.switch{display:flex;border:1px solid var(--ink);font:11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.switch button{all:unset;cursor:pointer;padding:0 11px;min-height:38px;display:inline-flex;align-items:center;gap:5px;border-right:1px solid var(--ink)}
+.switch button:last-child{border-right:0}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--ink);color:var(--ink);font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;min-height:44px;cursor:pointer}
+.mpanel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--ink);padding:8px var(--pad) 16px}
+.mpanel.on{display:block}
+.mpanel a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font:14px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.mpanel a:last-child{border-bottom:0}
+
+/* rail index: decorative, not in tab order */
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:12px;font:11px/1 var(--mono);letter-spacing:.06em}
+.rail span{display:flex;gap:8px;align-items:center;color:var(--muted);text-transform:uppercase}
+.rail span i{font-style:normal;border:1px solid currentColor;padding:4px 5px}
+.rail span.active{color:var(--accent)}
+.rail span.active i{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+/* hero */
+.hero{position:relative;padding:clamp(56px,9vh,116px) var(--pad) clamp(36px,6vh,64px);overflow:hidden}
+.hero .orbit{position:absolute;right:2vw;top:6vh;width:min(46vw,620px);height:auto;pointer-events:none}
+.orbit circle{fill:none;stroke:var(--accent);stroke-width:1}
+.orbit .ring{opacity:.3}
+.orbit .trace{stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;stroke-width:2}
+.orbit .dot{fill:var(--accent);stroke:none}
+[data-theme="editorial"] .hero .orbit{right:4vw;opacity:.9}
+[data-theme="machine"] .hero .orbit{display:none}
+.hero-tag{font:12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.hero h1{font:600 var(--fs-h1)/1.02 var(--display);letter-spacing:-.03em;max-width:18ch;position:relative;text-wrap:balance}
+[data-theme="editorial"] .hero h1{font-weight:400;letter-spacing:-.02em;max-width:16ch}
+.hero p{font-size:var(--fs-lead);line-height:1.45;max-width:46ch;margin:26px 0 32px;position:relative}
+.hero .tagline{display:block;margin-top:34px;font:12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:relative}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;font:13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.hero-note{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);max-width:54ch;font-size:15px;position:relative;color:var(--muted)}
+.hero-note b{color:var(--ink);font-weight:500}
+
+/* sections */
+section{padding:clamp(48px,7vw,104px) var(--pad)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
+.sec-num{font:12px/1 var(--mono);letter-spacing:.1em;color:var(--accent)}
+.sec-head h2{font:600 var(--fs-h2)/1.05 var(--display);letter-spacing:-.03em;text-wrap:balance}
+[data-theme="editorial"] .sec-head h2{font-weight:400}
+.sec-note{margin-left:auto;font:12px/1.4 var(--mono);color:var(--muted);max-width:28ch;text-align:right}
+
+/* reveal: visible without JS; hidden state only under html.js */
+.js .rv{display:inline-block;overflow:hidden;vertical-align:bottom}
+.js .rv>span{display:inline-block;transform:translateY(110%);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in>span{transform:none}
+
+/* services: rows in Archive and Machine, 2x2 in Editorial */
+.grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--ink)}
+.svc{display:grid;grid-template-columns:70px 1fr 1.1fr auto;align-items:baseline;gap:clamp(16px,3vw,40px);padding:24px 0;border-bottom:1px solid var(--line)}
+.svc .k{font:12px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.svc h3{font:600 clamp(22px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.02em}
+.svc p{font-size:15px;color:var(--muted);max-width:42ch}
+.svc .more{font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding:10px 0;white-space:nowrap}
+.svc .more:hover{color:var(--accent);border-color:var(--accent)}
+[data-theme="editorial"] .grid{grid-template-columns:1fr 1fr;column-gap:56px}
+[data-theme="editorial"] .svc{grid-template-columns:1fr;gap:10px;padding:26px 0}
+[data-theme="editorial"] .svc h3{font-weight:400;font-size:32px}
+[data-theme="machine"] .svc{border-bottom-style:dashed}
+
+/* method */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.step{border-top:1px solid var(--ink);padding-top:18px}
+.step .n{font:12px/1 var(--mono);color:var(--accent);letter-spacing:.1em}
+.step h3{font:600 clamp(26px,3vw,40px)/1 var(--display);letter-spacing:-.03em;margin:14px 0 12px}
+[data-theme="editorial"] .step h3{font-weight:400;font-style:italic}
+.step p{max-width:34ch;font-size:16px;color:var(--muted)}
+.method-line{height:1px;background:var(--line);margin-top:44px;position:relative}
+.method-line i{position:absolute;left:0;top:-3px;height:7px;width:7px;border-radius:50%;background:var(--accent)}
+
+/* machine layer: only in direction C */
+.machine{display:none;margin-top:40px;border:1px solid var(--line)}
+[data-theme="machine"] .machine{display:block}
+.machine summary{list-style:none;padding:14px 18px;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.machine summary::-webkit-details-marker{display:none}
+.machine summary span{float:right}
+.machine pre{padding:16px 18px 20px;font:14px/1.7 var(--mono);white-space:pre-wrap;border-top:1px solid var(--line)}
+.machine pre b{color:var(--accent);font-weight:500}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.price{border-top:1px solid var(--ink);padding-top:18px}
+.price .k{font:12px/1 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.price h3{font:600 24px/1.15 var(--display);letter-spacing:-.02em;margin:12px 0 10px}
+[data-theme="editorial"] .price h3{font-weight:400}
+.price p{font-size:15px;color:var(--muted);max-width:32ch}
+.price .amt{margin-top:16px;font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* journal: featured + two small in Editorial */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.post{border-top:1px solid var(--ink);padding-top:16px;text-decoration:none;display:block}
+.post .meta{font:11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.post h3{font:600 clamp(20px,2vw,26px)/1.15 var(--display);letter-spacing:-.02em;margin:16px 0 10px}
+[data-theme="editorial"] .post h3{font-weight:400}
+[data-theme="editorial"] .posts{grid-template-columns:1.5fr 1fr}
+[data-theme="editorial"] .post:first-child{grid-row:span 2;padding-bottom:10px}
+[data-theme="editorial"] .post:first-child h3{font-size:clamp(30px,3.4vw,46px)}
+.post:hover h3{color:var(--accent)}
+.post p{font-size:15px;color:var(--muted)}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.socials a{font:12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:12px 16px;text-decoration:none}
+.socials a:hover{border-color:var(--ink)}
+
+/* audit */
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.audit h2{font:600 clamp(30px,4.2vw,58px)/1.02 var(--display);letter-spacing:-.03em;text-wrap:balance}
+[data-theme="editorial"] .audit h2{font-weight:400}
+.audit .sub{margin-top:20px;font-size:var(--fs-lead);max-width:38ch}
+.audit .stepssmall{margin-top:22px;font-size:15px;color:var(--muted);max-width:40ch}
+form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font:11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field label em{font-style:normal;color:var(--accent)}
+.field input,.field textarea,.field select{font:var(--fs-body)/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0;width:100%}
+.field textarea{min-height:74px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:3px;border-bottom-color:var(--accent)}
+.field .err{font:12px/1.3 var(--mono);color:var(--accent);min-height:0}
+.field.invalid input,.field.invalid textarea{border-bottom-color:var(--accent)}
+.fineprint{font:12px/1.5 var(--mono);color:var(--muted);max-width:42ch}
+.thanks{display:none;border:1px solid var(--ink);padding:26px}
+.thanks.on{display:block}
+.thanks h3{font:600 26px/1.15 var(--display);margin-bottom:10px}
+.thanks p{margin-bottom:20px}
+.thanks .booknote{margin-top:16px;font:12px/1.5 var(--mono);color:var(--muted)}
+form.off{display:none}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+.person{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start}
+.mono-box{aspect-ratio:1;border:1px solid var(--ink);display:grid;place-items:center;font:600 28px/1 var(--display);color:var(--accent)}
+.person h3{font:600 26px/1.1 var(--display)}
+.person .role{font:12px/1 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:8px 0 12px}
+.person p{font-size:15px;color:var(--muted);max-width:38ch}
+.person .links{margin-top:12px;display:flex;gap:20px;font:12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.person .links a{border-bottom:1px solid var(--ink);text-decoration:none;padding:8px 0}
+
+/* ticker: only direction C, static line */
+.statusbar{display:none;padding:12px var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[data-theme="machine"] .statusbar{display:block}
+[data-theme="machine"] .statusbar b{color:var(--accent);font-weight:500}
+
+/* direction C: visible grid, section rules */
+[data-theme="machine"] main{background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--line) calc(100% - 1px));background-size:calc(100% / 12) 100%}
+[data-theme="machine"] section{border-bottom:1px solid var(--line)}
+[data-theme="machine"] .hero h1{font-family:var(--mono);font-weight:500;letter-spacing:-.04em;font-size:clamp(34px,4.6vw,64px);line-height:1.05}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px var(--pad) 52px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;font:12px/1.5 var(--mono);color:var(--muted)}
+footer a{text-decoration:none;padding:8px 0}
+footer a:hover{color:var(--ink)}
+
+@media (min-width:1100px){
+  :root{--rail:64px}
+  .top,section,.hero,.statusbar{padding-left:calc(var(--pad) + var(--rail))}
+  .rail{display:flex}
+}
+@media (max-width:980px){
+  .nav,.top-cta{display:none}
+  .menu{display:inline-flex;align-items:center}
+  .hero .orbit{display:none}
+  .method,.posts,.prices{grid-template-columns:1fr}
+  .audit,.team{grid-template-columns:1fr}
+  .svc{grid-template-columns:48px 1fr;gap:8px 14px}
+  .svc h3{grid-column:2}
+  .svc p,.svc .more{grid-column:2}
+}
+@media (max-width:560px){
+  .switch .lbl{display:none}
+  .switch button{padding:0 10px;min-height:44px}
+  .top{gap:10px}
+  .person{grid-template-columns:64px 1fr}
+  .mono-box{font-size:20px}
+  [data-theme="editorial"] .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv>span{transform:none}
+  .orbit .trace{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#cover">Orbit</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#method">Method</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#journal">Journal</a>
+    <a href="#team">Team</a>
+    <a href="#audit">Free audit</a>
+  </nav>
+  <a class="top-cta" href="https://cal.com/orbit" target="_blank" rel="noopener">Book a call</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="mpanel">Menu</button>
+  <div class="switch" role="group" aria-label="Design direction">
+    <button type="button" data-set="archive" aria-pressed="true">A<span class="lbl"> Archive</span></button>
+    <button type="button" data-set="editorial" aria-pressed="false">B<span class="lbl"> Editorial</span></button>
+    <button type="button" data-set="machine" aria-pressed="false">C<span class="lbl"> Machine</span></button>
+  </div>
+  <nav class="mpanel" id="mpanel" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#method">Method</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#journal">Journal</a>
+    <a href="#team">Team</a>
+    <a href="#audit">Free audit</a>
+    <a href="https://cal.com/orbit" target="_blank" rel="noopener">Book a 30-min call</a>
+  </nav>
+</header>
+
+<aside class="rail" aria-hidden="true">
+  <span data-for="cover"><i>01</i>Cover</span>
+  <span data-for="services"><i>02</i>Services</span>
+  <span data-for="method"><i>03</i>Method</span>
+  <span data-for="pricing"><i>04</i>Pricing</span>
+  <span data-for="journal"><i>05</i>Journal</span>
+  <span data-for="audit"><i>06</i>Audit</span>
+  <span data-for="team"><i>07</i>Team</span>
+</aside>
+
+<main>
+<section class="hero" id="cover">
+  <svg class="orbit" viewBox="0 0 800 800" aria-hidden="true">
+    <circle class="ring" cx="400" cy="400" r="120"/>
+    <circle class="trace" cx="400" cy="400" r="300" pathLength="1" transform="rotate(-90 400 400)"/>
+    <circle cx="400" cy="100" r="10" class="dot"/>
+  </svg>
+  <div class="hero-tag">Digital PR &amp; AI visibility agency</div>
+  <h1><span class="rv"><span>When people ask AI for a business like yours, is your name in the answer?</span></span></h1>
+  <p>We ask ChatGPT, Gemini, Perplexity and Google AI the questions your clients ask, in Greek and English. Then we show where you are missing and what to fix first.</p>
+  <div class="cta-row">
+    <a class="btn solid" href="https://cal.com/orbit" target="_blank" rel="noopener">Book a 30-min call</a>
+    <a class="btn" href="#journal">Read the journal</a>
+  </div>
+  <p class="hero-note"><b>We are new.</b> Until we have public cases to show, we offer a free audit of your own name so you can judge the method.</p>
+  <span class="tagline">Orbit. The question, the answer, the source, all at once.</span>
+</section>
+
+<div class="statusbar" aria-hidden="true">status: <b>open</b> · tests run in <b>el + en</b> · audit back in <b>2 working days</b></div>
+
+<section id="services">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2><span class="rv"><span>What we do</span></span></h2>
+    <span class="sec-note">Four services, one loop. Pick one or combine into a monthly plan.</span>
+  </div>
+  <div class="grid">
+    <article class="svc">
+      <div class="k">01</div>
+      <h3>AI Visibility Audit</h3>
+      <p>Where your business shows up in AI answers, where it does not, and what to fix first.</p>
+      <a class="more" href="#audit">Request audit</a>
+    </article>
+    <article class="svc">
+      <div class="k">02</div>
+      <h3>Digital PR</h3>
+      <p>Stories, placements and expert commentary that build the record AI tools read about you.</p>
+      <a class="more" href="#audit">Talk to us</a>
+    </article>
+    <article class="svc">
+      <div class="k">03</div>
+      <h3>Company profile cleanup</h3>
+      <p>Consistent facts, structured data and profiles so AI tools recognise you as a real business.</p>
+      <a class="more" href="#audit">Talk to us</a>
+    </article>
+    <article class="svc">
+      <div class="k">04</div>
+      <h3>Content AI can quote</h3>
+      <p>Your expertise written so AI assistants can find it, read it and cite you.</p>
+      <a class="more" href="#audit">Talk to us</a>
+    </article>
+  </div>
+</section>
+
+<section id="method">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2><span class="rv"><span>How it works</span></span></h2>
+  </div>
+  <div class="method">
+    <div class="step">
+      <div class="n">01</div>
+      <h3>Test</h3>
+      <p>We ask the AI assistants the questions your clients ask, in Greek and English, and record who gets named.</p>
+    </div>
+    <div class="step">
+      <div class="n">02</div>
+      <h3>Fix</h3>
+      <p>We build the sources: PR, expert pages, clean company data, citable writing.</p>
+    </div>
+    <div class="step">
+      <div class="n">03</div>
+      <h3>Report</h3>
+      <p>We check monthly whether ChatGPT, Gemini, Perplexity and Google AI quote you more often than before. Answers change; we show you the movement.</p>
+    </div>
+  </div>
+  <div class="method-line"><i id="dot"></i></div>
+
+  <details class="machine">
+    <summary>How machines read this page <span id="msign">+</span></summary>
+    <pre><b>entity:</b> Orbit
+<b>type:</b> Digital PR &amp; AI visibility agency
+<b>services:</b> AI Visibility Audit, Digital PR, Company profile cleanup, Content AI can quote
+<b>languages:</b> en, el
+<b>promise:</b> show where a business is missing from AI answers, and report the movement
+<b>next step:</b> book a 30-min call, or request a free audit</pre>
+  </details>
+</section>
+
+<section id="pricing">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <h2><span class="rv"><span>Packages</span></span></h2>
+    <span class="sec-note">The shop-style configurator comes later. Starting points now:</span>
+  </div>
+  <div class="prices">
+    <article class="price">
+      <div class="k">One-off</div>
+      <h3>AI Visibility Audit</h3>
+      <p>One report: what the assistants say about you, who they name instead, and the first three fixes.</p>
+      <div class="amt">Price on request</div>
+    </article>
+    <article class="price">
+      <div class="k">Sprint</div>
+      <h3>Visibility Sprint</h3>
+      <p>Audit, company profile cleanup and two pieces of citable content. Two to three weeks.</p>
+      <div class="amt">Price on request</div>
+    </article>
+    <article class="price">
+      <div class="k">Monthly</div>
+      <h3>Retainer</h3>
+      <p>Digital PR, content and a monthly report on how AI answers about you change.</p>
+      <div class="amt">Price on request</div>
+    </article>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <h2><span class="rv"><span>Journal</span></span></h2>
+    <span class="sec-note">Notes, cases and thoughts. Updated by hand, several times a week.</span>
+  </div>
+  <div class="posts">
+    <a class="post" href="#journal">
+      <div class="meta"><span>Note</span><span>Dec 2026</span></div>
+      <h3>What ChatGPT says about a business like yours: how we test it</h3>
+      <p>The questions we ask, in what language, and what we record.</p>
+    </a>
+    <a class="post" href="#journal">
+      <div class="meta"><span>Case</span><span>Dec 2026</span></div>
+      <h3>The anatomy of an AI answer</h3>
+      <p>Five sources behind one recommendation, and how they got there.</p>
+    </a>
+    <a class="post" href="#journal">
+      <div class="meta"><span>Essay</span><span>Nov 2026</span></div>
+      <h3>Digital PR after the search box</h3>
+      <p>Why reputation work is now retrieval work.</p>
+    </a>
+  </div>
+  <div class="socials">
+    <a href="#journal">Substack</a>
+    <a href="#journal">LinkedIn</a>
+    <a href="#journal">X</a>
+    <a href="#journal">RSS</a>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="audit">
+    <div>
+      <h2><span class="rv"><span>See what the machines say about you.</span></span></h2>
+      <p class="sub">Send us your site. We ask ChatGPT, Gemini, Perplexity and Google AI about your business, in Greek and English, and send back what they answered plus what to fix first.</p>
+      <p class="stepsmall">You get a one-page report. Free. Back in 2 working days. We use your email only to send it.</p>
+    </div>
+    <div>
+      <form id="audit-form" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">Name <em>(required)</em></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="e-name">
+          <span class="err" id="e-name" role="alert"></span>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">Email <em>(required)</em></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="e-email">
+          <span class="err" id="e-email" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="site">Website or company</label>
+          <input id="site" name="site" type="text">
+        </div>
+        <div class="field">
+          <label for="sector">Category</label>
+          <input id="sector" name="sector" type="text" placeholder="e.g. dental clinic, law office, hotel">
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" type="text" placeholder="e.g. Athens">
+        </div>
+        <div class="field">
+          <label for="note">What worries you</label>
+          <textarea id="note" name="note" placeholder="One line is enough"></textarea>
+        </div>
+        <button class="btn solid" type="submit">Send request</button>
+        <p class="fineprint">We use your email only to send this audit. No newsletter.</p>
+      </form>
+      <div class="thanks" id="thanks">
+        <h3 tabindex="-1" id="thanks-title">Got it.</h3>
+        <p>Pick a slot below. The call is 30 minutes, no pitch deck. Or read the journal first.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="https://cal.com/orbit" target="_blank" rel="noopener">Book a 30-min call</a>
+          <a class="btn" href="#journal">Read the journal</a>
+        </div>
+        <p class="booknote">Booking link is a placeholder until Orbit's calendar is connected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <h2><span class="rv"><span>People behind Orbit</span></span></h2>
+  </div>
+  <div class="team">
+    <article class="person">
+      <div class="mono-box" aria-hidden="true">X</div>
+      <div>
+        <h3>Xenia</h3>
+        <div class="role">Founder</div>
+        <p>Runs Orbit and its editorial practice. Writes and edits what Orbit publishes, and runs the audits herself.</p>
+        <div class="links"><a href="#team">Substack</a><a href="#team">LinkedIn</a><a href="#team">X</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Orbit</span>
+  <span>Digital PR &amp; AI visibility · English and Greek</span>
+  <span><a href="#audit">Contact via the audit form</a> · <a href="#team">Privacy: email used only for your audit</a></span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  // theme switch with persistence
+  var btns=document.querySelectorAll('.switch button');
+  function setTheme(id){
+    root.dataset.theme=id;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===id?'true':'false')});
+    try{localStorage.setItem('orbit-theme',id)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setTheme(b.dataset.set)})});
+  btns.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===root.dataset.theme?'true':'false')});
+
+  // mobile menu
+  var mbtn=document.querySelector('.menu'),mpanel=document.getElementById('mpanel');
+  mbtn.addEventListener('click',function(){
+    var on=mpanel.classList.toggle('on');
+    mbtn.setAttribute('aria-expanded',on?'true':'false');
+  });
+  mpanel.addEventListener('click',function(e){if(e.target.tagName==='A'){mpanel.classList.remove('on');mbtn.setAttribute('aria-expanded','false')}});
+
+  // reveal
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.4});
+    rv.forEach(function(el){io.observe(el)});
+  } else rv.forEach(function(el){el.classList.add('in')});
+
+  // orbit draws as the hero scrolls away
+  var trace=document.querySelector('.orbit .trace');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp01(v){return Math.min(1,Math.max(0,v))}
+  function draw(){
+    if(trace&&!reduce){
+      var hero=document.getElementById('cover').getBoundingClientRect();
+      trace.style.strokeDashoffset=1-clamp01(-hero.top/(hero.height*0.7));
+    }
+    var line=document.querySelector('.method-line');
+    if(line){var lr=line.getBoundingClientRect();var lp=clamp01((window.innerHeight-lr.top)/(window.innerHeight*0.9));document.getElementById('dot').style.transform='translateX('+(lp*(line.clientWidth-7))+'px)'}
+  }
+  window.addEventListener('scroll',draw,{passive:true});window.addEventListener('resize',draw);draw();
+
+  // rail active (decorative)
+  var items=document.querySelectorAll('.rail span');
+  var ids=[].map.call(items,function(i){return document.getElementById(i.dataset.for)});
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){items.forEach(function(i){i.classList.toggle('active',i.dataset.for===e.target.id)})}});
+    },{rootMargin:'-45% 0px -45% 0px'});
+    ids.forEach(function(s){if(s)io2.observe(s)});
+  }
+
+  // details sign
+  var det=document.querySelector('.machine');
+  if(det)det.addEventListener('toggle',function(){document.getElementById('msign').textContent=det.open?'−':'+'});
+
+  // form validation and focus
+  var f=document.getElementById('audit-form'),thanks=document.getElementById('thanks');
+  function setErr(id,msg){
+    var wrap=document.getElementById('f-'+id),input=document.getElementById(id),err=document.getElementById('e-'+id);
+    wrap.classList.toggle('invalid',!!msg);input.setAttribute('aria-invalid',msg?'true':'false');err.textContent=msg||'';
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    if(!f.name.value.trim()){setErr('name','Please enter your name.');ok=false}else setErr('name','');
+    if(!f.email.value.trim()){setErr('email','Please enter your email.');ok=false}
+    else if(!f.email.checkValidity()){setErr('email','This email address looks incomplete.');ok=false}
+    else setErr('email','');
+    if(!ok){var first=f.querySelector('[aria-invalid="true"]');if(first)first.focus();return}
+    f.classList.add('off');thanks.classList.add('on');
+    document.getElementById('thanks-title').focus();
+  });
+})();
+</script>
+</body>
+</html>
