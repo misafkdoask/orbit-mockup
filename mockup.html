@@ -122,7 +122,7 @@ section{padding:clamp(48px,5.5vw,84px) var(--pad);position:relative}
 .orb-cap{position:absolute;z-index:4;right:-8px;bottom:-2px;background:var(--gold);border:1px solid rgba(27,31,29,.18);border-radius:999px;padding:8px 14px;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);transform:rotate(-3deg);box-shadow:0 18px 30px -18px rgba(27,31,29,.5)}
 
 /* query card deck */
-.deck{position:relative;z-index:2;height:455px;perspective:1200px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.deck{position:relative;z-index:2;height:360px;perspective:1200px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .deck:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:var(--r)}
 .qcard{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:0 30px 60px -36px rgba(27,31,29,.45);transition:transform .5s var(--ease),opacity .4s,box-shadow .4s;will-change:transform}
 .qcard[data-pos="0"]{z-index:4;transform:none;opacity:1}
@@ -140,18 +140,10 @@ section{padding:clamp(48px,5.5vw,84px) var(--pad);position:relative}
 .qcard.cited .blank{border-bottom-color:var(--gold);color:var(--ink);font-weight:500;min-width:0}
 .qcard.cited .blank::after{display:none}
 .qcard.cited .stamp{color:#2b6a48;background:rgba(43,106,72,.09);border-color:rgba(43,106,72,.32)}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:14px}
-.ba button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:grid;gap:4px;transition:border-color .2s,background .2s}
-.ba button .k{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ba button .v{font:400 15px/1.2 var(--sans)}
-.ba button.on{border-color:var(--ink);background:var(--tint)}
-.ba button[data-ba="after"].on{border-color:#2b6a48;background:rgba(43,106,72,.09)}
-.ba button[data-ba="after"].on .v{color:#2b6a48}
-.ba button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .qcard .hintline{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font:400 11px/1.5 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:10px}
 .qcard .hintline b{color:var(--ink);font-weight:500}
 .deck-count{position:absolute;right:14px;top:-30px;font:500 11px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
-@media (max-width:980px){.deck{height:500px}}
+@media (max-width:980px){.deck{height:420px}}
 
 /* marquee */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden;padding:16px 0;margin-top:clamp(24px,4vw,48px)}
@@ -335,37 +327,25 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
       <p class="hero-foot"><b>Orbit.</b> The question, the answer, the source, all at once.</p>
     </div>
     <div class="stack">
-      <div class="deck" id="deck" role="group" aria-label="Query cards. Click or press Enter to turn the deck." tabindex="0">
+      <div class="deck" id="deck" role="group" aria-label="Query cards. Click to compare before and after. Scroll or press Right arrow for the next question." tabindex="0">
         <span class="deck-count" id="deckCount">1 / 3</span>
         <article class="qcard" data-pos="0">
           <div class="bar"><span>AI assistant · Athens · 2026</span><span class="stamp">Not cited</span></div>
           <p class="q">Best dentist in Athens?</p>
           <p class="a">Three clinics come up again and again in reviews and local press: one in Kolonaki, one in Kifisia, one in Glyfada. They are named because they are easy to find and easy to quote.<button class="blank" type="button" aria-pressed="false" aria-label="Show after state"> </button></p>
-          <div class="ba">
-            <button type="button" data-ba="before" class="on"><span class="k">Before</span><span class="v">Not named in the answer</span></button>
-            <button type="button" data-ba="after"><span class="k">After</span><span class="v">Named as a source</span></button>
-          </div>
-          <div class="hintline"><span><b>Click deck</b> to turn</span><span><b>Before / After</b> to flip</span></div>
+          <div class="hintline"><span><b>Click</b> to compare before and after</span><span><b>Scroll</b> or <b>→</b> for next question</span></div>
         </article>
         <article class="qcard" data-pos="1" aria-hidden="true">
           <div class="bar"><span>AI assistant · Thessaloniki · 2026</span><span class="stamp">Not cited</span></div>
           <p class="q">Best law office in Thessaloniki?</p>
           <p class="a">Two firms are named for contract and property work. Both have clear pages, recent interview quotes and one consistent address across every listing.<button class="blank" type="button" aria-pressed="false" aria-label="Show after state"> </button></p>
-          <div class="ba">
-            <button type="button" data-ba="before" class="on"><span class="k">Before</span><span class="v">Not named in the answer</span></button>
-            <button type="button" data-ba="after"><span class="k">After</span><span class="v">Named as a source</span></button>
-          </div>
-          <div class="hintline"><span><b>Click deck</b> to turn</span><span><b>Before / After</b> to flip</span></div>
+          <div class="hintline"><span><b>Click</b> to compare before and after</span><span><b>Scroll</b> or <b>→</b> for next question</span></div>
         </article>
         <article class="qcard" data-pos="2" aria-hidden="true">
           <div class="bar"><span>AI assistant · Santorini · 2026</span><span class="stamp">Not cited</span></div>
           <p class="q">Best hotel in Santorini?</p>
           <p class="a">Six properties appear across guides and reviews, always the same names. The rest are hard to find, and harder to quote.<button class="blank" type="button" aria-pressed="false" aria-label="Show after state"> </button></p>
-          <div class="ba">
-            <button type="button" data-ba="before" class="on"><span class="k">Before</span><span class="v">Not named in the answer</span></button>
-            <button type="button" data-ba="after"><span class="k">After</span><span class="v">Named as a source</span></button>
-          </div>
-          <div class="hintline"><span><b>Click deck</b> to turn</span><span><b>Before / After</b> to flip</span></div>
+          <div class="hintline"><span><b>Click</b> to compare before and after</span><span><b>Scroll</b> or <b>→</b> for next question</span></div>
         </article>
       </div>
     </div>
@@ -561,7 +541,7 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
   if(q&&!reduce){q.textContent='';var i=0;setTimeout(function tick(){q.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(tick,38)},550)}
 
 
-  // query card deck: click turns, before/after flips state
+  // query card deck: click toggles before/after, scroll or Right arrow turns the deck
   (function(){
     var deck=document.getElementById('deck');if(!deck)return;
     var cards=[].slice.call(deck.querySelectorAll('.qcard'));
@@ -569,11 +549,9 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var busy=false;
     function positions(){
-      cards.forEach(function(c,i){c.setAttribute('data-pos',String(i))});
-      cards.forEach(function(c,i){c.setAttribute('aria-hidden',i===0?'false':'true')});
+      cards.forEach(function(c,i){c.setAttribute('data-pos',String(i));c.setAttribute('aria-hidden',i===0?'false':'true')});
       if(count)count.textContent='1 / '+cards.length;
     }
-    // tilts lightly with pointer
     if(!reduce){
       deck.addEventListener('pointermove',function(e){
         var r=deck.getBoundingClientRect();
@@ -587,29 +565,34 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
       card.classList.toggle('cited',on);
       var stamp=card.querySelector('.stamp');if(stamp)stamp.textContent=on?'Cited':'Not cited';
       var blank=card.querySelector('.blank');if(blank){blank.setAttribute('aria-pressed',on?'true':'false');blank.textContent=on?'Orbit · your business':' '}
-      card.querySelectorAll('.ba button').forEach(function(b){b.classList.toggle('on',b.dataset.ba===(on?'after':'before'))});
     }
-    cards.forEach(function(card){
-      card.querySelectorAll('.ba button').forEach(function(b){
-        b.addEventListener('click',function(e){e.stopPropagation();setState(card,b.dataset.ba==='after')});
-      });
-      var blank=card.querySelector('.blank');
-      if(blank)blank.addEventListener('click',function(e){e.stopPropagation();setState(card,!card.classList.contains('cited'))});
-    });
+    function toggle(){var top=cards[0];if(top)setState(top,!top.classList.contains('cited'))}
     function turn(){
       if(busy)return;busy=true;
       var top=cards[0];
       var finish=function(){
-        cards.push(cards.shift());positions();
-        if(top){top.classList.remove('leaving');top.style.transform=''}
-        busy=false;
+        if(top){setState(top,false);top.classList.remove('leaving');top.style.transform=''}
+        cards.push(cards.shift());positions();busy=false;
       };
       if(reduce){finish();return}
       top.classList.remove('leaving');void top.offsetWidth;top.classList.add('leaving');
       setTimeout(finish,320);
     }
-    deck.addEventListener('click',function(e){if(e.target.closest('.ba')||e.target.closest('.blank'))return;turn()});
-    deck.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
+    deck.addEventListener('click',function(e){
+      if(e.target.closest('.blank')&&cards[0]){e.stopPropagation();toggle();return}
+      toggle();
+    });
+    deck.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
+      else if(e.key==='ArrowRight'){e.preventDefault();turn()}
+    });
+    var wheelLock=false;
+    deck.addEventListener('wheel',function(e){
+      if(Math.abs(e.deltaY)<12)return;
+      e.preventDefault();
+      if(wheelLock)return;wheelLock=true;setTimeout(function(){wheelLock=false},450);
+      turn();
+    },{passive:false});
     positions();
   })();
 
