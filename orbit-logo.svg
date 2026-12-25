@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Orbit">
-  <g fill="none" stroke="#181511" stroke-width="4">
-    <circle cx="32" cy="36" r="19"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" role="img" aria-label="orbit">
+  <g fill="none" stroke="#14120f">
+    <circle cx="36" cy="38" r="28" stroke-width="4"/>
+    <path d="M36 24v28M24 31l24 14M48 31L24 45" stroke-width="5"/>
   </g>
-  <circle cx="47" cy="16" r="7" fill="#c08d3c" stroke="#181511" stroke-width="2"/>
-  <circle cx="32" cy="36" r="5" fill="#181511"/>
-  <text x="78" y="45" font-family="Georgia, serif" font-size="40" fill="#181511">Orbit</text>
+  <circle cx="36" cy="38" r="5.5" fill="#fbf7ec"/>
+  <circle cx="55" cy="15" r="6.5" fill="#a8823f"/>
+  <text x="82" y="53" font-family="Georgia, 'Times New Roman', serif" font-size="52" fill="#14120f">orbit</text>
 </svg>
