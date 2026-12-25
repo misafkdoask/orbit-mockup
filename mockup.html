@@ -41,7 +41,9 @@ img,svg{display:block;max-width:100%}
 /* floating glass header */
 .top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:70;width:min(calc(100% - 28px),1280px);display:flex;align-items:center;gap:22px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(252,250,244,.74);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(27,31,29,.1);box-shadow:0 18px 40px -22px rgba(27,31,29,.35)}
 .logo{font:500 21px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:9px}
-.logo i{width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 0 3px rgba(59,104,80,.16)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo svg{color:var(--ink)}
+.logo span{letter-spacing:-.01em}
 .nav{display:flex;gap:22px;margin-left:auto;font:500 14px/1 var(--sans)}
 .nav a{text-decoration:none;color:var(--muted);padding:8px 0;transition:color .15s}
 .nav a:hover,.nav a:focus-visible{color:var(--ink)}
@@ -145,6 +147,29 @@ section{padding:clamp(48px,5.5vw,84px) var(--pad);position:relative}
 .deck-count{position:absolute;right:14px;top:-30px;font:500 11px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
 @media (max-width:980px){.deck{height:420px}}
 
+/* flip faces */
+.qcard{background:transparent;border:0;box-shadow:none;padding:0}
+.flipwrap{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.2,1)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:0 30px 60px -36px rgba(27,31,29,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.f-back{transform:rotateY(180deg);border-color:rgba(43,106,72,.35)}
+.qcard.cited .flipwrap{transform:rotateY(180deg)}
+.face .filled{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:6px;background:rgba(43,106,72,.12);color:#2b6a48;font-weight:500;border-bottom:2px solid var(--gold)}
+.f-back .stamp{color:#2b6a48;background:rgba(43,106,72,.09);border-color:rgba(43,106,72,.32)}
+.f-back .q::before{background:rgba(43,106,72,.12);color:#2b6a48;border-color:rgba(43,106,72,.3)}
+.qcard .src{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;margin-bottom:6px;border-top:1px solid var(--line);font:500 12px/1.4 var(--mono);color:var(--muted)}
+.qcard .src b{color:var(--ink);font-weight:500}
+.qcard .src .zero{color:var(--coral);font:600 14px/1 var(--mono)}
+.f-back .zero{color:#2b6a48;font-weight:600}
+.f-back .tagline-after{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#2b6a48;display:flex;align-items:center;gap:8px}
+.f-back .tagline-after::before{content:"";width:8px;height:8px;border-radius:50%;background:#2b6a48;display:inline-block}
+/* arrows */
+.deck-nav{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px}
+.deck-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font:400 18px/1 var(--mono);cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,transform .15s}
+.deck-nav button:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.deck-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.deck-nav .cnt{font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.06em;min-width:44px;text-align:center}
+.deck{height:390px}
+@media (max-width:980px){.deck{height:430px}}
 /* marquee */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden;padding:16px 0;margin-top:clamp(24px,4vw,48px)}
 .marquee-track{display:inline-flex;white-space:nowrap;animation:slide 36s linear infinite}
@@ -288,12 +313,76 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
   *{animation:none!important;transition:none!important}
 }
 </style>
+<style id="styles">
+/* identity */
+.logo svg{flex:none}
+/* style switcher */
+.styles{position:fixed;left:14px;bottom:14px;z-index:75;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(252,250,244,.85);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 12px 30px -18px rgba(27,31,29,.4)}
+.styles button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.styles button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:980px){.styles{bottom:10px;left:10px}}
+
+/* PRINT: ink on paper, two inks, hard offset shadows, no glass */
+html[data-style="print"]{--bg:#f1ecdf;--paper:#faf6ea;--tint:#e6dfcd;--ink:#181511;--muted:#5c5548;--accent:#2c5744;--gold:#c08d3c;--coral:#9c3324;--line:rgba(24,21,17,.22);--line-strong:rgba(24,21,17,.55);--r:3px}
+html[data-style="print"] body{background:var(--bg);background-image:radial-gradient(rgba(24,21,17,.10) 1px,transparent 1.3px);background-size:12px 12px}
+html[data-style="print"] .top{left:0;transform:none;width:100%;top:0;border-radius:0;background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:2px solid var(--ink);box-shadow:none;padding:10px var(--pad)}
+html[data-style="print"] .hero::before,html[data-style="print"] .hero::after{display:none}
+html[data-style="print"] .card,html[data-style="print"] .price,html[data-style="print"] .step,html[data-style="print"] .face,html[data-style="print"] .work-slot,html[data-style="print"] .formwrap{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:var(--r)}
+html[data-style="print"] .card:hover,html[data-style="print"] .price:hover,html[data-style="print"] .step:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+html[data-style="print"] .btn,html[data-style="print"] .top-cta,html[data-style="print"] .eyebrow,html[data-style="print"] .socials a,html[data-style="print"] .stamp,html[data-style="print"] .qcard .blank{box-shadow:2px 2px 0 var(--ink);border-radius:0}
+html[data-style="print"] .btn b{border-radius:0;border:1px solid var(--ink)}
+html[data-style="print"] .audit-panel,html[data-style="print"] footer{border-radius:var(--r)}
+html[data-style="print"] .marquee{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+html[data-style="print"] .marquee span i{background:var(--gold)}
+html[data-style="print"] .chap .k{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px}
+
+/* NEWSPAPER: masthead, double rules, serif columns, red ink accent */
+html[data-style="newspaper"]{--bg:#f5f0e2;--paper:#fbf7ec;--tint:#ebe3cf;--ink:#14120f;--muted:#5a5447;--accent:#7d1f1c;--gold:#a8823f;--coral:#7d1f1c;--line:rgba(20,18,15,.22);--line-strong:rgba(20,18,15,.6);--r:0px;--sans:Georgia,"Times New Roman",serif;--serif:"Instrument Serif",Georgia,serif}
+html[data-style="newspaper"] body{background:var(--bg);font-size:17px}
+html[data-style="newspaper"] .top{left:0;transform:none;width:100%;top:0;border-radius:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:3px solid var(--ink);border-bottom:3px double var(--ink);box-shadow:none;padding:12px var(--pad)}
+html[data-style="newspaper"] .logo span{font:400 30px/1 var(--serif);letter-spacing:.01em;text-transform:uppercase}
+html[data-style="newspaper"] .nav{font:400 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+html[data-style="newspaper"] .top-cta{border-radius:0;background:var(--accent);color:var(--paper);font:400 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+html[data-style="newspaper"] .top-cta b{display:none}
+html[data-style="newspaper"] .hero::before,html[data-style="newspaper"] .hero::after{display:none}
+html[data-style="newspaper"] .eyebrow{border-radius:0;border:1px solid var(--ink);background:none;box-shadow:none;letter-spacing:.14em}
+html[data-style="newspaper"] .hero h1{font-size:clamp(38px,4.8vw,64px);text-align:left}
+html[data-style="newspaper"] .hero-sub{font-size:18px;line-height:1.55}
+html[data-style="newspaper"] .hero-sub::first-letter{font:400 3.2em/0.85 var(--serif);float:left;padding:4px 8px 0 0;color:var(--accent)}
+html[data-style="newspaper"] .btn{border-radius:0;border:1.5px solid var(--ink);box-shadow:none;font:400 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+html[data-style="newspaper"] .btn b{display:none}
+html[data-style="newspaper"] .btn.solid{background:var(--ink);color:var(--paper)}
+html[data-style="newspaper"] .btn.line:hover{background:var(--ink);color:var(--paper)}
+html[data-style="newspaper"] .stack::before,html[data-style="newspaper"] .stack::after{display:none}
+html[data-style="newspaper"] .face{border:1.5px solid var(--ink);border-radius:0;box-shadow:0 0 0 1px var(--ink),6px 6px 0 rgba(20,18,15,.18)}
+html[data-style="newspaper"] .chap{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:30px;align-items:baseline}
+html[data-style="newspaper"] .chap .k{color:var(--accent);letter-spacing:.16em}
+html[data-style="newspaper"] .chap h2{font-style:italic}
+html[data-style="newspaper"] .card,html[data-style="newspaper"] .price,html[data-style="newspaper"] .step,html[data-style="newspaper"] .work-slot,html[data-style="newspaper"] .formwrap{border:1px solid var(--ink);border-radius:0;box-shadow:none}
+html[data-style="newspaper"] .card{border-top:3px solid var(--ink)}
+html[data-style="newspaper"] .price:nth-child(2){background:var(--accent);border-color:var(--accent)}
+html[data-style="newspaper"] .marquee{background:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+html[data-style="newspaper"] .marquee span{font-style:italic}
+html[data-style="newspaper"] .audit-panel{border-radius:0;background:var(--ink)}
+html[data-style="newspaper"] .jrow{border-bottom:1px solid var(--ink)}
+html[data-style="newspaper"] .jrrow h3{font-family:var(--serif)}
+html[data-style="newspaper"] footer{border-radius:0;margin:0;border-top:3px double var(--ink)}
+html[data-style="newspaper"] .deck-nav button{border-radius:0;border:1.5px solid var(--ink)}
+html[data-style="newspaper"] .faq summary{font-size:21px}
+html[data-style="newspaper"] .faq{border-top:3px double var(--ink)}
+html[data-style="newspaper"] .faq details{border-bottom:1px solid var(--ink)}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
+<div class="styles" role="group" aria-label="Style direction">
+  <button type="button" data-style="studio" aria-pressed="true">Studio</button>
+  <button type="button" data-style="print" aria-pressed="false">Print</button>
+  <button type="button" data-style="newspaper" aria-pressed="false">Newspaper</button>
+</div>
 
 <header class="top">
-  <a class="logo" href="#top"><i></i>Orbit</a>
+  <a class="logo" href="#top"><svg class="mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="10.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23.5" cy="8" r="4" fill="var(--gold)" stroke="currentColor" stroke-width="1.2"/><circle cx="15" cy="17" r="3" fill="currentColor"/></svg><span>Orbit</span></a>
   <nav class="nav" aria-label="Main">
     <a href="#services">Services</a>
     <a href="#work">Work</a>
@@ -327,25 +416,27 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
       <p class="hero-foot"><b>Orbit.</b> The question, the answer, the source, all at once.</p>
     </div>
     <div class="stack">
-      <div class="deck" id="deck" role="group" aria-label="Query cards. Click to compare before and after. Scroll or press Right arrow for the next question." tabindex="0">
-        <span class="deck-count" id="deckCount">1 / 3</span>
-        <article class="qcard" data-pos="0">
+      <div class="deck" id="deck" role="group" aria-label="Query cards. Click the card to flip between before and after. Use the arrows for the next question." tabindex="0">
+                <article class="qcard" data-pos="0">
           <div class="bar"><span>AI assistant · Athens · 2026</span><span class="stamp">Not cited</span></div>
           <p class="q">Best dentist in Athens?</p>
           <p class="a">Three clinics come up again and again in reviews and local press: one in Kolonaki, one in Kifisia, one in Glyfada. They are named because they are easy to find and easy to quote.<button class="blank" type="button" aria-pressed="false" aria-label="Show after state"> </button></p>
-          <div class="hintline"><span><b>Click</b> to compare before and after</span><span><b>Scroll</b> or <b>→</b> for next question</span></div>
+          <div class="src"><span>Sources found for <b>your business</b></span><span class="zero">0</span></div>
+          <div class="hintline"><span><b>Click the card</b> to flip before / after</span><span><b>← →</b> next question</span></div>
         </article>
         <article class="qcard" data-pos="1" aria-hidden="true">
           <div class="bar"><span>AI assistant · Thessaloniki · 2026</span><span class="stamp">Not cited</span></div>
           <p class="q">Best law office in Thessaloniki?</p>
           <p class="a">Two firms are named for contract and property work. Both have clear pages, recent interview quotes and one consistent address across every listing.<button class="blank" type="button" aria-pressed="false" aria-label="Show after state"> </button></p>
-          <div class="hintline"><span><b>Click</b> to compare before and after</span><span><b>Scroll</b> or <b>→</b> for next question</span></div>
+          <div class="src"><span>Sources found for <b>your business</b></span><span class="zero">0</span></div>
+          <div class="hintline"><span><b>Click the card</b> to flip before / after</span><span><b>← →</b> next question</span></div>
         </article>
         <article class="qcard" data-pos="2" aria-hidden="true">
           <div class="bar"><span>AI assistant · Santorini · 2026</span><span class="stamp">Not cited</span></div>
           <p class="q">Best hotel in Santorini?</p>
           <p class="a">Six properties appear across guides and reviews, always the same names. The rest are hard to find, and harder to quote.<button class="blank" type="button" aria-pressed="false" aria-label="Show after state"> </button></p>
-          <div class="hintline"><span><b>Click</b> to compare before and after</span><span><b>Scroll</b> or <b>→</b> for next question</span></div>
+          <div class="src"><span>Sources found for <b>your business</b></span><span class="zero">0</span></div>
+          <div class="hintline"><span><b>Click the card</b> to flip before / after</span><span><b>← →</b> next question</span></div>
         </article>
       </div>
     </div>
@@ -499,6 +590,11 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
           <p class="fineprint" style="margin-top:16px">Booking link is a placeholder until the calendar is connected.</p>
         </div>
       </div>
+      <div class="deck-nav">
+        <button type="button" id="prevCard" aria-label="Previous question">←</button>
+        <span class="cnt" id="deckCount">1 / 3</span>
+        <button type="button" id="nextCard" aria-label="Next question">→</button>
+      </div>
     </div>
   </div>
 </section>
@@ -521,7 +617,7 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
 </main>
 
 <footer>
-  <span>© 2026 Orbit</span>
+  <span style="display:flex;align-items:center;gap:9px"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--paper)"><circle cx="15" cy="17" r="10.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23.5" cy="8" r="4" fill="var(--gold)" stroke="currentColor" stroke-width="1.2"/><circle cx="15" cy="17" r="3" fill="currentColor"/></svg>Orbit © 2026</span>
   <span>The question, the answer, the source, all at once.</span>
   <span><a href="#audit">Contact via the audit form</a> · <a href="#faq">Privacy: email used only for your audit</a></span>
 </footer>
@@ -541,16 +637,46 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
   if(q&&!reduce){q.textContent='';var i=0;setTimeout(function tick(){q.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(tick,38)},550)}
 
 
-  // query card deck: click toggles before/after, scroll or Right arrow turns the deck
+  // style switcher
+  (function(){
+    var stBtns=document.querySelectorAll('.styles button');
+    var root=document.documentElement;
+    try{var saved=localStorage.getItem('orbit-style');if(saved&&['studio','print','newspaper'].indexOf(saved)>-1)root.dataset.style=saved}catch(e){}
+    function setStyle(v){root.dataset.style=v;stBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.style===v?'true':'false')});try{localStorage.setItem('orbit-style',v)}catch(e){}}
+    stBtns.forEach(function(b){b.addEventListener('click',function(){setStyle(b.dataset.style)})});
+    if(root.dataset.style)stBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.style===root.dataset.style?'true':'false')});
+  })();
+
+  // query card deck: click flips the card before/after, arrows turn the deck
   (function(){
     var deck=document.getElementById('deck');if(!deck)return;
     var cards=[].slice.call(deck.querySelectorAll('.qcard'));
     var count=document.getElementById('deckCount');
+    var prev=document.getElementById('prevCard'),next=document.getElementById('nextCard');
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var busy=false;
+    // build flip faces: move current content into front face, clone into back face with cited state
+    var AFTER=[
+      'Four clinics are named now: one in Kolonaki, one in Kifisia, one in Glyfada, and <span class="filled">Your clinic</span>, quoted from its treatment notes and a recent press interview.',
+      'Three firms are named for contract and property work now, including <span class="filled">Your firm</span>, cited for its published guides and interview quotes.',
+      'Seven properties appear across guides and reviews now, including <span class="filled">Your hotel</span>, quoted from its recent chef interview and awards.'
+    ];
+    cards.forEach(function(card,ci){
+      var front=document.createElement('div');front.className='face f-front';
+      while(card.firstChild)front.appendChild(card.firstChild);
+      var back=front.cloneNode(true);back.className='face f-back';
+      var st=back.querySelector('.stamp');if(st)st.textContent='Cited';
+      var backA=back.querySelector('.a');
+      if(backA){backA.innerHTML='A'.length?'<span class="afill">'+AFTER[ci]+'</span>':''}
+      var z=back.querySelector('.zero');if(z)z.textContent='1 of 10';
+      var hint=back.querySelector('.hintline');
+      if(hint)hint.innerHTML='<span class="tagline-after">Answer changed</span><span>you are now named in it</span>'
+      var wrap=document.createElement('div');wrap.className='flipwrap';
+      wrap.appendChild(front);wrap.appendChild(back);card.appendChild(wrap);
+    });
     function positions(){
       cards.forEach(function(c,i){c.setAttribute('data-pos',String(i));c.setAttribute('aria-hidden',i===0?'false':'true')});
-      if(count)count.textContent='1 / '+cards.length;
+      if(count)count.textContent=(cards.indexOf(cards[0])+1)+' / '+cards.length;
     }
     if(!reduce){
       deck.addEventListener('pointermove',function(e){
@@ -561,37 +687,33 @@ footer a:hover{color:var(--paper);border-color:var(--gold)}
       });
       deck.addEventListener('pointerleave',function(){if(cards[0])cards[0].style.transform=''});
     }
-    function setState(card,on){
-      card.classList.toggle('cited',on);
-      var stamp=card.querySelector('.stamp');if(stamp)stamp.textContent=on?'Cited':'Not cited';
-      var blank=card.querySelector('.blank');if(blank){blank.setAttribute('aria-pressed',on?'true':'false');blank.textContent=on?'Orbit · your business':' '}
-    }
-    function toggle(){var top=cards[0];if(top)setState(top,!top.classList.contains('cited'))}
-    function turn(){
+    function toggle(){var top=cards[0];if(!top||busy)return;top.classList.toggle('cited');if(next)next.focus({preventScroll:true})}
+    function turn(dir){
       if(busy)return;busy=true;
       var top=cards[0];
       var finish=function(){
-        if(top){setState(top,false);top.classList.remove('leaving');top.style.transform=''}
-        cards.push(cards.shift());positions();busy=false;
+        if(top){top.classList.remove('cited');top.classList.remove('leaving');top.style.transform=''}
+        if(dir>=0)cards.push(cards.shift());else cards.unshift(cards.pop());
+        positions();busy=false;
       };
       if(reduce){finish();return}
       top.classList.remove('leaving');void top.offsetWidth;top.classList.add('leaving');
       setTimeout(finish,320);
     }
-    deck.addEventListener('click',function(e){
-      if(e.target.closest('.blank')&&cards[0]){e.stopPropagation();toggle();return}
-      toggle();
-    });
+    deck.addEventListener('click',function(e){if(e.target.closest('.flipwrap'))toggle()});
     deck.addEventListener('keydown',function(e){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
-      else if(e.key==='ArrowRight'){e.preventDefault();turn()}
+      else if(e.key==='ArrowRight'){e.preventDefault();turn(1)}
+      else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}
     });
+    if(next)next.addEventListener('click',function(){turn(1)});
+    if(prev)prev.addEventListener('click',function(){turn(-1)});
     var wheelLock=false;
     deck.addEventListener('wheel',function(e){
       if(Math.abs(e.deltaY)<12)return;
       e.preventDefault();
-      if(wheelLock)return;wheelLock=true;setTimeout(function(){wheelLock=false},450);
-      turn();
+      if(wheelLock)return;wheelLock=true;setTimeout(function(){wheelLock=false},500);
+      turn(e.deltaY>0?1:-1);
     },{passive:false});
     positions();
   })();
