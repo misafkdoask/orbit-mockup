@@ -1,0 +1,11 @@
+# Orbit
+> Digital PR and AI visibility agency. We test the questions clients ask ChatGPT, Gemini, Perplexity and Google AI, in Greek and English, show where a business is missing, and get it cited.
+
+## Services
+- AI Visibility Audit: one-page report of how assistants answer questions about your category, where you are missing, and three fixes.
+- Digital PR: press, expert commentary and interviews that build the sources models read.
+- Company profile cleanup: consistent facts, schema and directory alignment.
+- Content AI can quote: plain question pages, llms.txt, robots and metadata.
+
+## Contact
+Free audit via the form on the site. Report back in two working days. Email used only for the audit.
