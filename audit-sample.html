@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit: sample AI visibility audit</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' fill='%23f4efe3'/%3E%3Ccircle cx='36' cy='38' r='26' fill='none' stroke='%2314120f' stroke-width='5'/%3E%3Cpath d='M36 26v24M26 32l20 12M46 32L26 44' stroke='%2314120f' stroke-width='5'/%3E%3Ccircle cx='55' cy='15' r='6' fill='%23a8823f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{--bg:#f4efe3;--paper:#fbf7ec;--ink:#14120f;--muted:#5d564a;--red:#7a1c1a;--gold:#a8823f;--line:rgba(20,18,15,.22);--serif:"Instrument Serif",Georgia,serif;--body:"Source Serif 4",Georgia,serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:28px 22px 72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:3px double var(--ink);margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.brand span{font:400 32px/1 var(--serif)}
+.top a.back{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink)}
+.kicker{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+h1{font:400 clamp(34px,5vw,54px)/1 var(--serif);letter-spacing:-.01em;margin-bottom:10px}
+.lead{font-size:19px;max-width:56ch;color:var(--ink)}
+.lead::first-letter{font:400 3em/.8 var(--serif);float:left;padding:5px 8px 0 0;color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 30px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:400 11px/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.meta b{color:var(--ink);font-weight:500}
+h2{font:400 26px/1.1 var(--serif);margin:36px 0 10px}
+h2 em{font-style:italic;color:var(--red)}
+p{margin-bottom:12px;max-width:68ch}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:15px}
+th{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 8px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{font:400 26px/1 var(--serif)}
+td.num.red{color:var(--red)}
+td.num.green{color:#2b5c42}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin:12px 0}
+.qgrid div{font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qgrid small{display:block;font:400 11px/1.4 var(--mono);color:var(--muted)}
+.fixes{list-style:none;display:grid;gap:10px;counter-reset:f;margin-top:8px}
+.fixes li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fixes li::before{content:counter(f,decimal-leading-zero);font:italic 400 24px/1 var(--serif);color:var(--red)}
+.fixes b{display:block}
+.fixes span{font-size:15px;color:var(--muted)}
+.note{margin-top:30px;padding:14px 16px;background:var(--ink);color:var(--paper);font:400 11px/1.6 var(--mono)}
+.note b{color:var(--gold);font-weight:500}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;margin-top:22px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper)}
+.cta:hover{background:var(--red);border-color:var(--red)}
+@media (max-width:620px){.qgrid{grid-template-columns:1fr}.top a.back{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="mockup.html"><svg width="30" height="30" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="38" r="28" fill="none" stroke="#14120f" stroke-width="4"/><g stroke="#14120f" stroke-width="5"><path d="M36 24v28M24 31l24 14M48 31L24 45"/></g><circle cx="36" cy="38" r="5.5" fill="#f4efe3"/><circle cx="55" cy="15" r="6.5" fill="#a8823f"/></svg><span>orbit</span></a>
+    <a class="back" href="mockup.html">Back to the site</a>
+  </header>
+
+  <div class="kicker">Sample report · Illustrative example, not a client result</div>
+  <h1>AI visibility audit: an Athens dental clinic</h1>
+  <p class="lead">Ten questions an implant patient would actually ask, put to four assistants in Greek and English, ten runs each. Here is what we found before we touched anything, and what moved after twelve weeks.</p>
+  <div class="meta">
+    <span>Prepared by <b>Orbit</b></span>
+    <span>Category <b>Dental clinic, implants</b></span>
+    <span>City <b>Athens</b></span>
+    <span>Languages <b>Greek, English</b></span>
+    <span>Assistants <b>ChatGPT, Gemini, Perplexity, Google AI</b></span>
+  </div>
+
+  <h2>How we <em>tested</em></h2>
+  <p>We wrote ten prompts from real patient questions, five in Greek and five in English. Each prompt went to four assistants ten times, because answers change between runs. We recorded every business named in the answer and every source the answer could be traced to.</p>
+  <div class="qgrid">
+    <div>«Ποιος γιατρός στην Αθήνα βάζει εμφυτεύματα σε μία μέρα;»<small>Who does same-day implants in Athens?</small></div>
+    <div>Best dentist in Athens for same-day implants?<small>English version of the same prompt</small></div>
+    <div>«Τι κοστίζει ένα εμφύτευμα στην Αθήνα και σε ποιον να πάω;»<small>Cost and recommendation</small></div>
+    <div>Athens clinic for dental implants in English?<small>English-speaking clinic</small></div>
+    <div>«Ποια οδοντιατρική κλινική στην Αθήνα έχει τις καλύτερες κριτικές για εμφυτεύματα;»<small>Reviews, implants</small></div>
+    <div>Emergency implant replacement in Athens?<small>Urgent case</small></div>
+  </div>
+  <p>Full list of ten prompts and the raw answers is attached to the audit we send by email.</p>
+
+  <h2>Before and <em>after</em></h2>
+  <table>
+    <thead><tr><th>Assistant</th><th>Before</th><th>After 12 weeks</th></tr></thead>
+    <tbody>
+      <tr><td>ChatGPT</td><td class="num red">0 of 10</td><td class="num green">6 of 10</td></tr>
+      <tr><td>Gemini</td><td class="num red">0 of 10</td><td class="num green">5 of 10</td></tr>
+      <tr><td>Perplexity</td><td class="num red">0 of 10</td><td class="num green">7 of 10</td></tr>
+      <tr><td>Google AI</td><td class="num red">1 of 10</td><td class="num green">8 of 10</td></tr>
+      <tr><td><b>All answers</b></td><td class="num red">1 of 40</td><td class="num green">26 of 40</td></tr>
+    </tbody>
+  </table>
+  <p>Before: the clinic was cited in one answer out of forty, in fourth place. After: it is named in 26 of 40 answers and appears in the first three names in 19 of them.</p>
+
+  <h2>Who was cited <em>instead</em></h2>
+  <p>Before the work, answers named three other clinics and leaned on the same sources every time: a health portal listicle, a directory with outdated hours, and one newspaper article. Our clinic had no interview, no guide page and two different addresses in maps and directories.</p>
+
+  <h2>Three fixes, in order of <em>effort</em></h2>
+  <ol class="fixes">
+    <li><div><b>One address, one name, everywhere.</b><span>Hours and clinic name aligned across maps, directories and social profiles, plus schema markup. Two weeks.</span></div></li>
+    <li><div><b>A plain guide to same-day implants.</b><span>One page answering the ten prompts in Greek and English, with dates, prices and named doctors. Linked from llms.txt. Three weeks.</span></div></li>
+    <li><div><b>One interview quote in the press.</b><span>A local outlet and a dental trade site quoted the lead doctor. Those quotes are what the assistants now cite. Four weeks.</span></div></li>
+  </ol>
+
+  <h2>What we do <em>not</em> promise</h2>
+  <p>Answers differ between runs and between models. We do not guarantee a fixed position, and we do not buy reviews or generate pages in bulk. What we measure is the share of answers that name you, checked monthly against the same prompt set.</p>
+
+  <div class="note"><b>Sample report.</b> This is an illustrative example made by Orbit to show what the free audit contains. The clinic is hypothetical and the numbers are illustrative.</div>
+
+  <a class="cta" href="mockup.html#audit">Get this test for your clinic</a>
+</div>
+</body>
+</html>
