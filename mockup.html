@@ -399,6 +399,40 @@ footer{border-top:3px double var(--ink);background:var(--ink);color:var(--paper)
   .m-card{padding:14px 16px 12px}
   .m-card .metric .num{font-size:40px}
 }
+
+
+/* v7.2: deck only in hero, clean stack, autoplay */
+.deck{height:352px}
+.qcard{transition:transform .6s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
+.qcard .flipwrap{transition:transform .72s cubic-bezier(.4,0,.2,1),opacity .35s ease}
+.qcard:not([data-pos="0"]) .flipwrap{opacity:0}
+.qcard[data-pos="0"] .flipwrap{opacity:1}
+.qcard[data-pos="1"]{transform:translate(7px,9px) rotate(1deg)}
+.qcard[data-pos="2"]{transform:translate(13px,17px) rotate(1.8deg)}
+.face{overflow:hidden}
+.qcard .bar{gap:10px}
+.qcard .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qcard .q{font-size:26px;margin-bottom:8px}
+.qcard .a{font-size:15.5px;line-height:1.5}
+.qcard .blank{display:inline-block;width:8ch;height:.58em;background:var(--red);border:0;padding:0;margin-left:6px;vertical-align:baseline;cursor:pointer;min-width:0;position:static}
+.qcard .blank::after{display:none}
+.metric{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:12px;border-top:1.5px solid var(--ink)}
+.metric .num{font:400 48px/.85 var(--serif);color:var(--red);letter-spacing:-.02em}
+.metric .lbl{font:500 10.5px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);max-width:24ch}
+.srcline{margin-top:8px;font:400 10.5px/1.5 var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srcline b{color:var(--ink);font-weight:500}
+.f-back .metric .num{color:#2b5c42}
+.f-back .metric{border-top-color:#2b5c42}
+.f-back .backcta{display:inline-block;margin-top:10px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper);padding:10px 12px;align-self:flex-start}
+.f-back .backcta:hover{background:var(--red)}
+.qcard.cited .flipwrap{transform:rotateY(180deg)}
+.deck-nav button{width:46px;height:46px}
+.deck-dots{display:flex;gap:6px;align-items:center}
+.deck-dots i{width:6px;height:6px;border:1px solid var(--line-strong);display:block;transition:background .25s,border-color .25s}
+.deck-dots i.on{background:var(--red);border-color:var(--red)}
+.deck-note{margin-top:8px;text-align:center;font:400 10.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em}
+@media (max-width:980px){.deck{height:368px}.qcard[data-pos="1"]{transform:translate(3px,7px) rotate(.7deg)}.qcard[data-pos="2"]{transform:translate(6px,13px) rotate(1.2deg)}.metric .num{font-size:42px}}
+@media (max-width:560px){.qcard .q{font-size:22px}.qcard .a{font-size:15px}.deck{height:382px}}
 </style>
 </head>
 <body>
@@ -479,6 +513,7 @@ footer{border-top:3px double var(--ink);background:var(--ink);color:var(--paper)
       </div>
       <div class="deck-nav">
         <button type="button" id="prevCard" aria-label="Previous question">←</button>
+        <span class="deck-dots" id="deckDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
         <span class="cnt" id="deckCount" aria-live="polite">1 / 3</span>
         <button type="button" id="nextCard" aria-label="Next question">→</button>
       </div>
@@ -537,26 +572,10 @@ footer{border-top:3px double var(--ink);background:var(--ink);color:var(--paper)
 
 <section id="method">
   <div class="kicker"><span class="no">02 · Method</span><h2>How it <em>works</em></h2></div>
-  <div class="method-wrap">
-    <div class="m-sticky">
-      <div class="m-card" id="mCard" data-stage="0">
-        <div class="bar"><span>Example · Athens dental clinic</span><span class="stamp" id="mStamp">Not cited</span></div>
-        <p class="mq">Best dentist in Athens for same-day implants?</p>
-        <p class="ma">Three clinics come up again and again: Kolonaki, Kifisia, Glyfada. <span class="add">Your clinic is named now, quoted from its implant guide and a March interview.</span></p>
-        <ul class="srcs">
-          <li><b>Press:</b> interview in LiFO.gr, March</li>
-          <li><b>Profile:</b> one address, hours and name everywhere</li>
-          <li><b>Expert page:</b> a plain guide to same-day implants</li>
-        </ul>
-        <div class="metric"><span class="num" id="mNum">0</span><span class="lbl" id="mLbl">of 10 answers name you</span></div>
-      </div>
-      <div class="m-progress"><i id="mBar"></i></div>
-    </div>
-    <div class="m-steps">
-      <div class="m-step on" data-stage="0"><div class="n">01</div><h3>Test</h3><p>We ask the assistants the questions your clients ask, in Greek and English, and record who gets named.</p></div>
-      <div class="m-step" data-stage="1"><div class="n">02</div><h3>Fix</h3><p>We build the sources: PR, expert pages, clean company data, citable writing.</p></div>
-      <div class="m-step" data-stage="2"><div class="n">03</div><h3>Report</h3><p>We check monthly whether the assistants name you more often than before.</p></div>
-    </div>
+  <div class="method">
+    <div class="step"><div class="n">01</div><h3>Test</h3><p>We ask the assistants the questions your clients ask, in Greek and English, and record who gets named.</p></div>
+    <div class="step"><div class="n">02</div><h3>Fix</h3><p>We build the sources: PR, expert pages, clean company data, citable writing.</p></div>
+    <div class="step"><div class="n">03</div><h3>Report</h3><p>We check monthly whether the assistants name you more often than before.</p></div>
   </div>
   <p class="honest">Answers change from week to week and no one controls them. What we control is the record they read, and we measure whether it moves.</p>
 </section>
@@ -681,20 +700,20 @@ footer{border-top:3px double var(--ink);background:var(--ink);color:var(--paper)
     }
   })();
 
-  // query card deck
+  // query card deck: auto-plays when idle, any touch takes over
   (function(){
     var deck=document.getElementById('deck');if(!deck)return;
     var cards=[].slice.call(deck.querySelectorAll('.qcard'));
     var count=document.getElementById('deckCount');
+    var dots=document.getElementById('deckDots');
+    var live=document.getElementById('deckLive');
     var prev=document.getElementById('prevCard'),next=document.getElementById('nextCard');
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var busy=false,index=0;
-    var live=document.getElementById('deckLive');
-    var QS=['Best dentist in Athens for same-day implants?','Which Thessaloniki law office handles property contracts in English?','Best small hotel in Santorini for a quiet week in June?'];
+    var n=cards.length,index=0,flipped=false,busy=false,timer=null;
     var AFTER=[
-      {bar:'After 12 weeks · Digital PR + Content + Profile cleanup',a:'Four clinics are named now: Kolonaki, Kifisia, Glyfada, and <span class="filled">your clinic</span>, quoted from its published implant guide and a March interview in LiFo.gr.',num:'6',lbl:'of 10 answers name you · 3rd most cited',src:'Your sources: <b>lifo.gr interview, Mar 2027 · yourclinic.gr/implant-guide</b>',cta:'Get this test for your clinic →'},
-      {bar:'After 12 weeks · Digital PR + Content + Profile cleanup',a:'Three firms are named for contract and property work now, including <span class="filled">your firm</span>, cited for its published English-language guide and a recent Kathimerini quote.',num:'5',lbl:'of 10 answers name you · 2nd most cited',src:'Your sources: <b>kathimerini.gr quote · yourfirm.gr/contracts-guide</b>',cta:'Get this test for your firm →'},
-      {bar:'After 12 weeks · Digital PR + Content + Profile cleanup',a:'Eight properties appear across guides and reviews now, including <span class="filled">your hotel</span>, quoted from its recent chef interview and a Condé Nast Traveller mention.',num:'7',lbl:'of 10 answers name you · 4th most cited',src:'Your sources: <b>cntraveller.com mention · yourhotel.gr/story</b>',cta:'Get this test for your hotel →'}
+      {bar:'After 12 weeks · PR + Content + Cleanup',a:'Four clinics are named now: Kolonaki, Kifisia, Glyfada, and <span class="filled">your clinic</span>, quoted from its published implant guide and a March interview in LiFo.gr.',num:'6',lbl:'of 10 answers name you · 3rd most cited',src:'Your sources: <b>lifo.gr interview, Mar 2027 · yourclinic.gr/implant-guide</b>',cta:'Get this test for your clinic →'},
+      {bar:'After 12 weeks · PR + Content + Cleanup',a:'Three firms are named for contract and property work now, including <span class="filled">your firm</span>, cited for its published English-language guide and a recent Kathimerini quote.',num:'5',lbl:'of 10 answers name you · 2nd most cited',src:'Your sources: <b>kathimerini.gr quote · yourfirm.gr/contracts-guide</b>',cta:'Get this test for your firm →'},
+      {bar:'After 12 weeks · PR + Content + Cleanup',a:'Eight properties appear across guides and reviews now, including <span class="filled">your hotel</span>, quoted from its recent chef interview and a Condé Nast Traveller mention.',num:'7',lbl:'of 10 answers name you · 4th most cited',src:'Your sources: <b>cntraveller.com mention · yourhotel.gr/story</b>',cta:'Get this test for your hotel →'}
     ];
     cards.forEach(function(card,ci){
       var d=AFTER[ci];
@@ -710,91 +729,65 @@ footer{border-top:3px double var(--ink);background:var(--ink);color:var(--paper)
       var cta=document.createElement('a');cta.className='backcta';cta.href='#audit';cta.textContent=d.cta;back.appendChild(cta);
       var wrap=document.createElement('div');wrap.className='flipwrap';
       wrap.appendChild(front);wrap.appendChild(back);card.appendChild(wrap);
-      front.dataset.face='front';back.dataset.face='back';
     });
-    function sync(){
+    function render(){
       cards.forEach(function(c,i){
-        var top=i===0;
-        c.setAttribute('data-pos',String(i));
-        c.setAttribute('aria-hidden',top?'false':'true');
-        if('inert' in c)c.inert=!top;
-        var cited=c.classList.contains('cited');
+        var pos=(i-index+n)%n;
+        c.setAttribute('data-pos',String(pos));
+        c.setAttribute('aria-hidden',pos===0?'false':'true');
+        if('inert' in c)c.inert=pos!==0;
+        var isTop=pos===0;
+        var cited=isTop&&flipped;
+        c.classList.toggle('cited',cited);
         var f=c.querySelector('.f-front'),b=c.querySelector('.f-back');
-        if(f&&'inert' in f)f.inert=cited;
+        if(f&&'inert' in f)f.inert=cited||!isTop;
         if(b&&'inert' in b)b.inert=!cited;
       });
-      var n=cards.length;if(count)count.textContent=(((index%n)+n)%n+1)+' / '+n;
-      if(live&&cards[0]){var q=cards[0].querySelector('.f-front .q');var qn=cards[0].dataset.q||'';live.textContent=(cards[0].classList.contains('cited')?'After: cited. ':'Before: not cited. ')+(q?q.textContent:'')}
+      if(count)count.textContent=(index+1)+' / '+n;
+      if(dots){[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===index)})}
+      if(live&&cards[index]){var q=cards[index].querySelector('.f-front .q');
+        live.textContent=(flipped?'After: cited. ':'Before: not cited. ')+(q?q.textContent:'')}
     }
-    if(!reduce){
-      deck.addEventListener('pointermove',function(e){
-        var r=deck.getBoundingClientRect();
-        var nx=(e.clientX-r.left)/r.width-0.5,ny=(e.clientY-r.top)/r.height-0.5;
-        var top=cards[0];if(!top||busy)return;
-        top.style.transform='rotateX('+(-ny*4)+'deg) rotateY('+(nx*5)+'deg) translateY(-4px)';
-      });
-      deck.addEventListener('pointerleave',function(){if(cards[0])cards[0].style.transform=''});
+    function schedule(){
+      clearTimeout(timer);
+      if(reduce)return;
+      timer=setTimeout(function(){
+        if(!flipped){flipped=true;render();schedule()}
+        else{index=(index+1)%n;flipped=false;render();schedule()}
+      },flipped?3200:3600);
     }
-    function toggle(){
-      var top=cards[0];if(!top||busy)return;
-      var on=top.classList.toggle('cited');top.style.transform='';
-      sync();
-    }
+    function takeOver(){schedule()}
+    function toggle(){if(busy)return;flipped=!flipped;render();takeOver()}
     function turn(dir){
       if(busy)return;busy=true;
-      var top=cards[0];
-      top.classList.remove('cited');top.style.transform='';
-      if(dir>=0){cards.push(cards.shift());index++}else{cards.unshift(cards.pop());index--}
-      sync();
-      setTimeout(function(){busy=false},reduce?0:560);
+      index=((index+dir)%n+n)%n;flipped=false;render();takeOver();
+      setTimeout(function(){busy=false},reduce?0:620);
     }
+    deck.addEventListener('pointerdown',takeOver);
+    deck.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
+      else if(e.key==='ArrowRight'){e.preventDefault();turn(1)}
+      else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}
+      takeOver();
+    });
     var sx=null,suppress=false;
     deck.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')sx=e.clientX});
     deck.addEventListener('pointerup',function(e){
       if(sx===null)return;var dx=e.clientX-sx;sx=null;
-      if(Math.abs(dx)>40){suppress=true;setTimeout(function(){suppress=false},50);turn(dx<0?1:-1)}
+      if(Math.abs(dx)>40){suppress=true;setTimeout(function(){suppress=false},60);turn(dx<0?1:-1)}
     });
     deck.addEventListener('click',function(e){
       if(suppress)return;
       if(e.target.closest('.backcta'))return;
       var card=e.target.closest('.qcard');
-      if(card&&card.dataset.pos!=='0'){turn(1);return}
+      if(card&&card.getAttribute('data-pos')!=='0'){turn(1);return}
       if(e.target.closest('.flipwrap'))toggle();
-    });
-    deck.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
-      else if(e.key==='ArrowRight'){e.preventDefault();turn(1)}
-      else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}
     });
     if(next)next.addEventListener('click',function(){turn(1)});
     if(prev)prev.addEventListener('click',function(){turn(-1)});
-    sync();
-  })();
-
-  // method scroll story
-  (function(){
-    var card=document.getElementById('mCard');if(!card)return;
-    var steps=[].slice.call(document.querySelectorAll('.m-step'));
-    var bar=document.getElementById('mBar'),stamp=document.getElementById('mStamp'),num=document.getElementById('mNum'),lbl=document.getElementById('mLbl');
-    var stage=-1;
-    function setStage(n){
-      if(n===stage)return;stage=n;
-      card.dataset.stage=String(n);
-      stamp.textContent=n===2?'Cited':'Not cited';
-      num.textContent=n===2?'6':'0';
-      lbl.textContent=n===2?'of 10 answers name you · 3rd most cited':'of 10 answers name you';
-      bar.style.width=(n===0?12:n===1?50:100)+'%';
-      steps.forEach(function(st){st.classList.toggle('on',+st.dataset.stage===n)});
-    }
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){
-        var best=null;
-        es.forEach(function(e){if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e});
-        if(best)setStage(+best.target.dataset.stage);
-      },{rootMargin:'-40% 0px -40% 0px',threshold:[0,.25,.5,.75,1]});
-      steps.forEach(function(st){io.observe(st)});
-    }
-    setStage(0);
+    // pause autoplay when tab hidden
+    document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else schedule()});
+    render();schedule();
   })();
 
   // form
