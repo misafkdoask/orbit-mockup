@@ -484,14 +484,25 @@ html[data-concept="office"] .price:nth-child(2) .k,html[data-concept="office"] .
 html[data-concept="office"] footer{background:#0a130f;border-top-color:var(--red)}
 html[data-concept="office"] .kicker h2 em,html[data-concept="office"] .kicker .no,html[data-concept="office"] .hero h1 em{color:var(--red)}
 html[data-concept="office"] .concept button[aria-pressed="true"]{background:var(--red);color:#0f1b16}
+
+
+/* v9: single rule per section, clean kicker, arrows below stack */
+section{border-top:0}
+.kicker .no,.kicker .note{display:none}
+.kicker{padding-bottom:10px;margin-bottom:30px}
+.kicker::after{height:1.5px}
+.deck-nav{margin-top:34px}
+.deck{margin-bottom:0}
+.concept a{all:unset;cursor:pointer;padding:8px 10px;font:500 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-block}
+.concept a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="concept" role="group" aria-label="Concept direction">
-  <button type="button" data-concept="broadsheet" aria-pressed="true">Broadsheet</button>
-  <button type="button" data-concept="office" aria-pressed="false">Private office</button>
-</div>
+<nav class="concept" aria-label="Concept direction">
+  <a href="mockup.html" aria-current="page">Broadsheet</a>
+  <a href="concept-office.html">Private office</a>
+</nav>
 
 <header class="mast">
   <div class="mast-main">
@@ -755,15 +766,6 @@ html[data-concept="office"] .concept button[aria-pressed="true"]{background:var(
       },{rootMargin:'-45% 0px -45% 0px'});
       links.forEach(function(a){var el=document.getElementById(a.dataset.sec);if(el)io2.observe(el)});
     }
-  })();
-
-  // concept switcher
-  (function(){
-    var cbtn=document.querySelectorAll('.concept button');
-    try{var saved=localStorage.getItem('orbit-concept');if(saved==='office'||saved==='broadsheet')document.documentElement.dataset.concept=saved}catch(e){}
-    function setC(v){document.documentElement.dataset.concept=v;cbtn.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.concept===v?'true':'false')});try{localStorage.setItem('orbit-concept',v)}catch(e){}}
-    cbtn.forEach(function(b){b.addEventListener('click',function(){setC(b.dataset.concept)})});
-    cbtn.forEach(function(b){if(b.dataset.concept===(document.documentElement.dataset.concept||'broadsheet'))b.setAttribute('aria-pressed','true')});
   })();
 
   // query card deck: auto-plays when idle, any touch takes over
