@@ -61,15 +61,15 @@ h2 em{font-style:italic;color:var(--red)}
 
 /* hero */
 .hero{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,6vw,88px);position:relative}
-.hero-grid{display:block}
-.hero h1{font:400 clamp(34px,3.9vw,52px)/1.08 var(--serif);letter-spacing:-.005em;max-width:16ch;text-wrap:balance;margin-bottom:22px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font:400 clamp(34px,3.9vw,52px)/1.08 var(--serif);letter-spacing:-.005em;max-width:15ch;text-wrap:balance;margin-bottom:22px}
 .hero h1 em{font-style:italic;color:var(--red)}
 .hero .lead{margin-bottom:30px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
 .hero-foot{margin-top:38px}
 
 /* the ask widget: quiet text, no cards */
-.ask{max-width:900px;margin-top:clamp(36px,5vw,64px)}
+.ask{max-width:var(--col);margin-top:clamp(36px,5vw,64px)}
 .ask-qs{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:18px}
 .ask-qs button{font:400 13px/1.4 var(--mono);letter-spacing:.02em;padding:4px 0;color:var(--muted);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .ask-qs button:hover{color:var(--ink)}
@@ -91,22 +91,25 @@ h2 em{font-style:italic;color:var(--red)}
 .fade{transition:opacity .22s ease}
 .fade.out{opacity:0}
 
-/* orbit: the dot is your business; the centre is the AI answer */
-.ask-cols{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(24px,4vw,56px);align-items:start}
-.ask-copy{min-width:0}
-.ask-orbit{margin:0}
-.orbit-title{font:400 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.orbit-svg{width:100%;max-width:220px;display:block;overflow:visible}
-.ring{fill:none;stroke:var(--line);stroke-width:1;transition:stroke .4s}
-.ring.active{stroke:var(--ink)}
-.dot{fill:var(--red)}
-.orbit-center{fill:var(--ink)}
-.orbit-legend{list-style:none;display:grid;gap:6px;margin-top:12px;font:400 10px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.orbit-legend li{display:flex;align-items:center;gap:8px;transition:color .3s}
-.orbit-legend li::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--muted);flex:none;transition:background .3s,border-color .3s}
-.orbit-legend li.on{color:var(--ink)}
-.orbit-legend li.on::before{background:var(--red);border-color:var(--red)}
-.orbit-legend li b{font-weight:400}
+/* answer ring: ten dots, one per AI answer; red = the answer names you */
+.answer-ring{margin:0;max-width:320px;justify-self:end;width:100%}
+.ring-title{font:400 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ring-wrap{position:relative;width:100%;aspect-ratio:1}
+.ring-svg{width:100%;height:100%;display:block;overflow:visible}
+.ring-track{fill:none;stroke:var(--line);stroke-width:1}
+.adot{fill:none;stroke:var(--muted);stroke-width:1.4;transition:fill .45s ease,stroke .45s ease}
+.adot.on{fill:var(--red);stroke:var(--red)}
+.scan-line{stroke:var(--ink);stroke-width:1;opacity:.5}
+.scan-mark{color:var(--ink)}
+.ring-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;text-align:center;pointer-events:none}
+.ring-mid b{font:400 clamp(30px,3vw,40px)/1 var(--serif);font-weight:400}
+.ring-mid span{font:400 11px/1 var(--mono);color:var(--muted);margin-left:2px}
+.ring-mid em{display:block;margin-top:4px;font:400 8.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.ring-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font:400 10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ring-legend span{display:inline-flex;align-items:center;gap:7px}
+.ring-legend i{width:8px;height:8px;border-radius:50%;border:1.4px solid var(--muted);display:inline-block;flex:none}
+.ring-legend i.red{background:var(--red);border-color:var(--red)}
+.ring-note{margin-top:10px;font:400 10.5px/1.65 var(--mono);letter-spacing:.03em;color:var(--muted);max-width:34ch}
 
 /* services: plain index lines */
 .lines{border-top:1px solid var(--line)}
@@ -182,8 +185,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
 .concept a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--red)}
 
 @media (max-width:860px){
-  .ask-cols{grid-template-columns:1fr}
-  .ask-orbit{max-width:200px}
+  .hero-grid{grid-template-columns:1fr}
+  .answer-ring{justify-self:start;max-width:280px}
   .nav{display:none}
   .top-cta{display:none}
   .menu{display:inline-flex;align-items:center}
@@ -245,6 +248,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
         </div>
         <p class="hero-foot fine">Orbit · The question, the answer, the source, all at once</p>
       </div>
+      <figure class="answer-ring" aria-label="Ten AI answers: a red dot means the answer names your business, an empty dot means it names someone else">
+        <div class="ring-title">Ten answers about your business</div>
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 300 300" aria-hidden="true">
+            <circle class="ring-track" cx="150" cy="150" r="120"/>
+            <g id="answerDots"></g>
+            <g id="scanArm"><line class="scan-line" x1="150" y1="100" x2="150" y2="26"/><g class="scan-mark" transform="translate(150 13)"><circle r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0 -3.8V3.8M-3.3 -1.9L3.3 1.9M3.3 -1.9L-3.3 1.9" stroke="currentColor" stroke-width="1.2" fill="none"/></g></g>
+          </svg>
+          <div class="ring-mid" aria-hidden="true"><b id="ringNum">0</b><span>/ 10</span><em>answers name you</em></div>
+        </div>
+        <p class="ring-legend"><span><i class="red"></i>AI names you</span><span><i></i>names someone else</span></p>
+        <p class="ring-note">Each dot is one answer to a question your client asks. The Orbit mark goes round them one by one, as our audit does.</p>
+      </figure>
     </div>
 
     <div class="ask" aria-label="Example answers">
@@ -255,8 +271,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
       </div>
       <div class="ask-panel" role="tabpanel">
         <div class="ask-row"><span id="askBar">Example · Dental clinic, Athens</span><span class="ask-state" id="askState">Before · not cited</span></div>
-        <div class="ask-cols">
-          <div class="ask-copy">
+        <div>
             <div class="fade" id="askBody">
               <p class="ask-q" id="askQ">Best dentist in Athens for same-day implants?</p>
               <p class="ask-a" id="askA">Three clinics come up again and again in reviews and local press: one in Kolonaki, one in Kifisia, one in Glyfada. They publish clear pages and get quoted in the press. Your clinic is not in the answer.</p>
@@ -270,24 +285,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
             </div>
             <p class="ask-src" id="askSrc">Cited instead: <b>LiFO.gr · Vima · Google Business Profile</b></p>
           </div>
-          <figure class="ask-orbit" aria-label="Distance from the answer: the red dot is your business, the centre is the AI answer">
-            <div class="orbit-title">Distance from the answer</div>
-            <svg class="orbit-svg" viewBox="0 0 240 240" aria-hidden="true">
-              <circle class="ring active" id="ringOuter" cx="120" cy="120" r="104"/>
-              <circle class="ring" id="ringMid" cx="120" cy="120" r="68"/>
-              <circle class="ring" id="ringInner" cx="120" cy="120" r="34"/>
-              <circle class="orbit-center" cx="120" cy="120" r="2.5"/>
-              <g id="orbitArm"><circle class="dot" id="orbitDot" cx="120" cy="16" r="5"/></g>
-            </svg>
-            <ul class="orbit-legend">
-              <li data-ring="outer" class="on"><b>Not in the answer</b></li>
-              <li data-ring="mid"><b>Named in the answer</b></li>
-              <li data-ring="inner"><b>Named first</b></li>
-            </ul>
-          </figure>
         </div>
       </div>
-      <p class="fine" style="margin-top:12px">Illustrative example, not a client result · 10 answers = 5 prompts in Greek and English × 4 assistants</p>
+      <p class="fine" style="margin-top:12px">Illustrative example, not a client result · the ring shows ten answers from one assistant: five prompts in Greek and English · the audit checks four assistants</p>
     </div>
   </div>
 </section>
@@ -430,31 +430,33 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mp.classList.contains('on')){closeMenu();mb.focus()}});
   window.addEventListener('resize',function(){if(window.innerWidth>860)closeMenu()});
 
-  // orbit: the red dot is your business, the centre is the AI answer.
-  // The dot turns one way only. Scrolling adds a little speed in either direction, it never rewinds.
-  var arm=document.getElementById('orbitArm'),dot=document.getElementById('orbitDot');
-  var RING_R={outer:104,mid:68,inner:34};
-  var orbitAngle=0,orbitSpeed=0.04,orbitBoost=0,orbitR=RING_R.outer,orbitTargetR=RING_R.outer;
-  var ringEls={outer:document.getElementById('ringOuter'),mid:document.getElementById('ringMid'),inner:document.getElementById('ringInner')};
-  var legEls={};[].slice.call(document.querySelectorAll('.orbit-legend li')).forEach(function(li){legEls[li.dataset.ring]=li});
-  function setOrbitRing(name){
-    orbitTargetR=RING_R[name];
-    Object.keys(ringEls).forEach(function(k){ringEls[k].classList.toggle('active',k===name)});
-    Object.keys(legEls).forEach(function(k){legEls[k].classList.toggle('on',k===name)});
-    if(reduce||!arm){orbitR=orbitTargetR;dot.setAttribute('cy',120-orbitR)}
+  // answer ring: ten dots, one per AI answer. Red = the answer names you.
+  // The hand sweeps one way only; scrolling adds a little speed in either direction, it never rewinds.
+  var dotsG=document.getElementById('answerDots'),scanArm=document.getElementById('scanArm'),ringNum=document.getElementById('ringNum');
+  var answerDots=[];
+  if(dotsG){
+    for(var i=0;i<10;i++){
+      var ang=(-90+i*36)*Math.PI/180;
+      var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('class','adot');c.setAttribute('cx',(150+120*Math.cos(ang)).toFixed(2));c.setAttribute('cy',(150+120*Math.sin(ang)).toFixed(2));c.setAttribute('r','6.5');
+      dotsG.appendChild(c);answerDots.push(c);
+    }
   }
-  if(arm&&!reduce){
-    var lastY=window.scrollY;
+  function setAnswers(n){
+    answerDots.forEach(function(d,i){d.classList.toggle('on',i<n)});
+    if(ringNum)ringNum.textContent=n;
+    if(dotsG)dotsG.setAttribute('aria-label',n+' of 10 answers name you');
+  }
+  if(scanArm&&!reduce){
+    var scanAngle=0,scanSpeed=0.32,scanBoost=0,lastY=window.scrollY;
     window.addEventListener('scroll',function(){
       var dy=window.scrollY-lastY;lastY=window.scrollY;
-      orbitBoost=Math.min(1.6,orbitBoost+Math.abs(dy)*0.004);
+      scanBoost=Math.min(1.2,scanBoost+Math.abs(dy)*0.003);
     },{passive:true});
     (function tick(){
-      orbitBoost*=0.93;
-      orbitAngle+=(orbitSpeed+orbitBoost);
-      orbitR+=(orbitTargetR-orbitR)*0.07;
-      arm.setAttribute('transform','rotate('+(orbitAngle%360).toFixed(2)+' 120 120)');
-      dot.setAttribute('cy',(120-orbitR).toFixed(2));
+      scanBoost*=0.93;
+      scanAngle+=(scanSpeed+scanBoost);
+      scanArm.setAttribute('transform','rotate('+(scanAngle%360).toFixed(2)+' 150 150)');
       requestAnimationFrame(tick);
     })();
   }
@@ -471,16 +473,16 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
   var DATA=[
     {bar:'Example · Dental clinic, Athens',
      q:'Best dentist in Athens for same-day implants?',
-     before:{ring:'outer',state:'Before · not cited',a:'Three clinics come up again and again in reviews and local press: one in Kolonaki, one in Kifisia, one in Glyfada. They publish clear pages and get quoted in the press. Your clinic is not in the answer.',score:'0 of 10 answers name you',src:'Cited instead: <b>LiFO.gr · Vima · Google Business Profile</b>'},
-     after:{ring:'mid',state:'After 12 weeks · cited',a:'Four clinics are named now: Kolonaki, Kifisia, Glyfada, and <mark>your clinic</mark>, quoted from its published implant guide and a March interview in LiFO.gr.',score:'6 of 10 answers name you · 2nd most cited',src:'Your sources: <b>lifo.gr interview, Mar 2027 · yourclinic.gr/implant-guide</b>'}},
+     before:{n:0,state:'Before · not cited',a:'Three clinics come up again and again in reviews and local press: one in Kolonaki, one in Kifisia, one in Glyfada. They publish clear pages and get quoted in the press. Your clinic is not in the answer.',score:'0 of 10 answers name you',src:'Cited instead: <b>LiFO.gr · Vima · Google Business Profile</b>'},
+     after:{n:6,state:'After 12 weeks · cited',a:'Four clinics are named now: Kolonaki, Kifisia, Glyfada, and <mark>your clinic</mark>, quoted from its published implant guide and a March interview in LiFO.gr.',score:'6 of 10 answers name you · 2nd most cited',src:'Your sources: <b>lifo.gr interview, Mar 2027 · yourclinic.gr/implant-guide</b>'}},
     {bar:'Example · Law office, Thessaloniki',
      q:'Who handles commercial contracts for tech companies in Thessaloniki?',
-     before:{ring:'outer',state:'Before · not cited',a:'Two large firms with big websites are named every time, plus a directory page that lists every office in the city. Your office is in the directory, but the answer never says your name.',score:'0 of 10 answers name you',src:'Cited instead: <b>bigfirm.gr · directory listings · two legal blogs</b>'},
-     after:{ring:'mid',state:'After 12 weeks · cited',a:'Three practices are named now. <mark>Your office</mark> appears through an expert comment in a business daily and a plain guide to contract review on your site.',score:'5 of 10 answers name you · 3rd most cited',src:'Your sources: <b>businessdaily.gr quote, Feb 2027 · yourfirm.gr/contract-review</b>'}},
+     before:{n:0,state:'Before · not cited',a:'Two large firms with big websites are named every time, plus a directory page that lists every office in the city. Your office is in the directory, but the answer never says your name.',score:'0 of 10 answers name you',src:'Cited instead: <b>bigfirm.gr · directory listings · two legal blogs</b>'},
+     after:{n:5,state:'After 12 weeks · cited',a:'Three practices are named now. <mark>Your office</mark> appears through an expert comment in a business daily and a plain guide to contract review on your site.',score:'5 of 10 answers name you · 3rd most cited',src:'Your sources: <b>businessdaily.gr quote, Feb 2027 · yourfirm.gr/contract-review</b>'}},
     {bar:'Example · Hotel, Santorini',
      q:'Where should I stay in Santorini for a quiet anniversary trip?',
-     before:{ring:'outer',state:'Before · not cited',a:'The answer leans on booking portals and two travel guides. Review scores are mentioned, but the hotel’s own site is not quoted and the room types are unclear. You are not named.',score:'0 of 10 answers name you',src:'Cited instead: <b>booking.com list · travel guides · two review sites</b>'},
-     after:{ring:'inner',state:'After 12 weeks · cited',a:'Guides now mention <mark>your hotel</mark> for views and quiet rooms, quoting your own page on anniversary stays and an interview with a travel magazine.',score:'7 of 10 answers name you · 1st most cited',src:'Your sources: <b>travelmag.gr feature, Jan 2027 · yourhotel.gr/anniversary-stays</b>'}}
+     before:{n:0,state:'Before · not cited',a:'The answer leans on booking portals and two travel guides. Review scores are mentioned, but the hotel’s own site is not quoted and the room types are unclear. You are not named.',score:'0 of 10 answers name you',src:'Cited instead: <b>booking.com list · travel guides · two review sites</b>'},
+     after:{n:7,state:'After 12 weeks · cited',a:'Guides now mention <mark>your hotel</mark> for views and quiet rooms, quoting your own page on anniversary stays and an interview with a travel magazine.',score:'7 of 10 answers name you · 1st most cited',src:'Your sources: <b>travelmag.gr feature, Jan 2027 · yourhotel.gr/anniversary-stays</b>'}}
   ];
   var qi=0,si='before';
   var elBar=document.getElementById('askBar'),elState=document.getElementById('askState'),elQ=document.getElementById('askQ'),elA=document.getElementById('askA'),elScore=document.getElementById('askScore'),elSrc=document.getElementById('askSrc'),elBody=document.getElementById('askBody');
@@ -490,7 +492,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
     elBar.textContent=d.bar;elState.textContent=s.state;elQ.textContent=d.q;elA.innerHTML=s.a;
     elScore.innerHTML=s.score.replace(/(\d+ of 10)/,'<b>$1</b>');elSrc.innerHTML=s.src;
     elState.classList.toggle('swap',si==='after');
-    setOrbitRing(s.ring);
+    setAnswers(s.n);
   }
   function render(animate){
     if(animate&&!reduce){elBody.classList.add('out');setTimeout(function(){paint();elBody.classList.remove('out')},200)} else paint();
