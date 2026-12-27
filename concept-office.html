@@ -259,7 +259,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
           <div class="ring-mid" aria-hidden="true"><b id="ringNum">0</b><span>/ 10</span><em>answers name you</em></div>
         </div>
         <p class="ring-legend"><span><i class="red"></i>AI names you</span><span><i></i>names someone else</span></p>
-        <p class="ring-note">Each dot is one answer to a question your client asks. The Orbit mark goes round them one by one, as our audit does.</p>
+        <p class="ring-note">Each dot is one answer to a question your client asks. The Orbit mark checks all ten, then fills the ones that name you.</p>
       </figure>
     </div>
 
@@ -442,21 +442,46 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
       dotsG.appendChild(c);answerDots.push(c);
     }
   }
+  var fillTarget=0,fillDone=0,filling=false,lastSector=0,scanAngle=0;
+  var introActive=!reduce&&!!scanArm,introDone=false,userTouched=false;
   function setAnswers(n){
     answerDots.forEach(function(d,i){d.classList.toggle('on',i<n)});
     if(ringNum)ringNum.textContent=n;
     if(dotsG)dotsG.setAttribute('aria-label',n+' of 10 answers name you');
   }
+  function stopFill(){filling=false;fillTarget=0;fillDone=0}
+  function startFill(n){
+    setAnswers(0);fillTarget=n;fillDone=0;filling=n>0;
+  }
   if(scanArm&&!reduce){
-    var scanAngle=0,scanSpeed=0.32,scanBoost=0,lastY=window.scrollY;
+    var scanSpeed=2.0,scanBoost=0,lastY=window.scrollY;
+    scanAngle=scanArm.__start||0;
+    lastSector=Math.floor(scanAngle/36);
     window.addEventListener('scroll',function(){
       var dy=window.scrollY-lastY;lastY=window.scrollY;
-      scanBoost=Math.min(1.2,scanBoost+Math.abs(dy)*0.003);
+      scanBoost=Math.min(3,scanBoost+Math.abs(dy)*0.006);
     },{passive:true});
     (function tick(){
       scanBoost*=0.93;
       scanAngle+=(scanSpeed+scanBoost);
       scanArm.setAttribute('transform','rotate('+(scanAngle%360).toFixed(2)+' 150 150)');
+      var sec=Math.floor(scanAngle/36);
+      while(lastSector<sec){
+        lastSector++;
+        if(filling&&fillDone<fillTarget){
+          var di=((lastSector%10)+10)%10;
+          if(answerDots[di])answerDots[di].classList.add('on');
+          fillDone++;
+          if(ringNum)ringNum.textContent=fillDone;
+          if(dotsG)dotsG.setAttribute('aria-label',fillDone+' of 10 answers name you');
+          if(fillDone>=fillTarget)filling=false;
+        }
+      }
+      // first visit: one empty pass of the audit, then show the result filling in
+      if(introActive&&!introDone&&!userTouched&&scanAngle>=360){
+        introDone=true;
+        if(typeof onIntro==='function')onIntro();
+      }
       requestAnimationFrame(tick);
     })();
   }
@@ -487,21 +512,23 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
   var qi=0,si='before';
   var elBar=document.getElementById('askBar'),elState=document.getElementById('askState'),elQ=document.getElementById('askQ'),elA=document.getElementById('askA'),elScore=document.getElementById('askScore'),elSrc=document.getElementById('askSrc'),elBody=document.getElementById('askBody');
   var tabs=[].slice.call(document.querySelectorAll('.ask-qs button')),togs=[].slice.call(document.querySelectorAll('.ask-toggle button'));
-  function paint(){
+  function paint(progressive){
     var d=DATA[qi],s=d[si];
     elBar.textContent=d.bar;elState.textContent=s.state;elQ.textContent=d.q;elA.innerHTML=s.a;
     elScore.innerHTML=s.score.replace(/(\d+ of 10)/,'<b>$1</b>');elSrc.innerHTML=s.src;
     elState.classList.toggle('swap',si==='after');
-    setAnswers(s.n);
+    if(progressive&&!reduce&&scanArm){startFill(s.n)}else{stopFill();setAnswers(s.n)}
   }
-  function render(animate){
-    if(animate&&!reduce){elBody.classList.add('out');setTimeout(function(){paint();elBody.classList.remove('out')},200)} else paint();
+  function render(animate,progressive){
+    if(animate&&!reduce){elBody.classList.add('out');setTimeout(function(){paint(progressive);elBody.classList.remove('out')},200)} else paint(progressive);
     tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===qi?'true':'false')});
     togs.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.s===si?'true':'false')});
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){if(qi===+t.dataset.q)return;qi=+t.dataset.q;render(true)})});
-  togs.forEach(function(t){t.addEventListener('click',function(){if(si===t.dataset.s)return;si=t.dataset.s;render(true)})});
-  render(false);
+  // first visit: the audit runs one empty pass, then the widget moves to "After 12 weeks" and the dots fill in
+  function onIntro(){si='after';render(true,true)}
+  tabs.forEach(function(t){t.addEventListener('click',function(){userTouched=true;if(qi===+t.dataset.q)return;qi=+t.dataset.q;render(true,si==='after')})});
+  togs.forEach(function(t){t.addEventListener('click',function(){userTouched=true;if(si===t.dataset.s)return;si=t.dataset.s;render(true,si==='after')})});
+  render(false,false);
 
   // form
   var f=document.getElementById('audit-form'),thanks=document.getElementById('thanks');
