@@ -259,7 +259,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
           <div class="ring-mid" aria-hidden="true"><b id="ringNum">0</b><span>/ 10</span><em>answers name you</em></div>
         </div>
         <p class="ring-legend"><span><i class="red"></i>AI names you</span><span><i></i>names someone else</span></p>
-        <p class="ring-note">Each dot is one answer to a question your client asks. The Orbit mark checks all ten, then fills the ones that name you.</p>
+        <p class="ring-note">Each dot is one answer to a question your client asks. Every pass of the Orbit mark is one round of our work, and the dots fill as answers start naming you.</p>
       </figure>
     </div>
 
@@ -442,19 +442,22 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
       dotsG.appendChild(c);answerDots.push(c);
     }
   }
-  var fillTarget=0,fillDone=0,filling=false,lastSector=0,scanAngle=0;
+  var STAGES=[2,5,8,10];
+  var fillTarget=0,fillDone=0,filling=false,stageIdx=0,nextStageAngle=0,lastSector=0,scanAngle=0;
   var introActive=!reduce&&!!scanArm,introDone=false,userTouched=false;
   function setAnswers(n){
     answerDots.forEach(function(d,i){d.classList.toggle('on',i<n)});
     if(ringNum)ringNum.textContent=n;
     if(dotsG)dotsG.setAttribute('aria-label',n+' of 10 answers name you');
   }
-  function stopFill(){filling=false;fillTarget=0;fillDone=0}
-  function startFill(n){
-    setAnswers(0);fillTarget=n;fillDone=0;filling=n>0;
+  function stopFill(){filling=false;fillTarget=0;fillDone=0;stageIdx=0}
+  // each pass of the Orbit mark is one round of work: 2, then 5, then 8, then 10 answers
+  function startFill(){
+    setAnswers(0);fillDone=0;stageIdx=0;fillTarget=STAGES[0];filling=true;
+    nextStageAngle=(Math.floor(scanAngle/360)+1)*360;
   }
   if(scanArm&&!reduce){
-    var scanSpeed=2.0,scanBoost=0,lastY=window.scrollY;
+    var scanSpeed=1.0,scanBoost=0,lastY=window.scrollY;
     scanAngle=scanArm.__start||0;
     lastSector=Math.floor(scanAngle/36);
     window.addEventListener('scroll',function(){
@@ -469,13 +472,17 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
       while(lastSector<sec){
         lastSector++;
         if(filling&&fillDone<fillTarget){
-          var di=((lastSector%10)+10)%10;
-          if(answerDots[di])answerDots[di].classList.add('on');
-          fillDone++;
-          if(ringNum)ringNum.textContent=fillDone;
-          if(dotsG)dotsG.setAttribute('aria-label',fillDone+' of 10 answers name you');
-          if(fillDone>=fillTarget)filling=false;
+          var di=((lastSector%10)+10)%10,el=answerDots[di];
+          if(el&&!el.classList.contains('on')){
+            el.classList.add('on');fillDone++;
+            if(ringNum)ringNum.textContent=fillDone;
+            if(dotsG)dotsG.setAttribute('aria-label',fillDone+' of 10 answers name you');
+          }
+          if(fillDone>=fillTarget&&stageIdx>=STAGES.length-1)filling=false;
         }
+      }
+      if(filling&&stageIdx<STAGES.length-1&&scanAngle>=nextStageAngle){
+        stageIdx++;fillTarget=STAGES[stageIdx];nextStageAngle+=360;
       }
       // first visit: one empty pass of the audit, then show the result filling in
       if(introActive&&!introDone&&!userTouched&&scanAngle>=360){
@@ -499,15 +506,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
     {bar:'Example · Dental clinic, Athens',
      q:'Best dentist in Athens for same-day implants?',
      before:{n:0,state:'Before · not cited',a:'Three clinics come up again and again in reviews and local press: one in Kolonaki, one in Kifisia, one in Glyfada. They publish clear pages and get quoted in the press. Your clinic is not in the answer.',score:'0 of 10 answers name you',src:'Cited instead: <b>LiFO.gr · Vima · Google Business Profile</b>'},
-     after:{n:6,state:'After 12 weeks · cited',a:'Four clinics are named now: Kolonaki, Kifisia, Glyfada, and <mark>your clinic</mark>, quoted from its published implant guide and a March interview in LiFO.gr.',score:'6 of 10 answers name you · 2nd most cited',src:'Your sources: <b>lifo.gr interview, Mar 2027 · yourclinic.gr/implant-guide</b>'}},
+     after:{n:10,state:'After 12 weeks · cited',a:'Every answer names four clinics now: Kolonaki, Kifisia, Glyfada, and <mark>your clinic</mark>, quoted from its published implant guide and a March interview in LiFO.gr.',score:'10 of 10 answers name you · named in every answer',src:'Your sources: <b>lifo.gr interview, Mar 2027 · yourclinic.gr/implant-guide</b>'}},
     {bar:'Example · Law office, Thessaloniki',
      q:'Who handles commercial contracts for tech companies in Thessaloniki?',
      before:{n:0,state:'Before · not cited',a:'Two large firms with big websites are named every time, plus a directory page that lists every office in the city. Your office is in the directory, but the answer never says your name.',score:'0 of 10 answers name you',src:'Cited instead: <b>bigfirm.gr · directory listings · two legal blogs</b>'},
-     after:{n:5,state:'After 12 weeks · cited',a:'Three practices are named now. <mark>Your office</mark> appears through an expert comment in a business daily and a plain guide to contract review on your site.',score:'5 of 10 answers name you · 3rd most cited',src:'Your sources: <b>businessdaily.gr quote, Feb 2027 · yourfirm.gr/contract-review</b>'}},
+     after:{n:10,state:'After 12 weeks · cited',a:'Every answer names three practices now. <mark>Your office</mark> appears through an expert comment in a business daily and a plain guide to contract review on your site.',score:'10 of 10 answers name you · named in every answer',src:'Your sources: <b>businessdaily.gr quote, Feb 2027 · yourfirm.gr/contract-review</b>'}},
     {bar:'Example · Hotel, Santorini',
      q:'Where should I stay in Santorini for a quiet anniversary trip?',
      before:{n:0,state:'Before · not cited',a:'The answer leans on booking portals and two travel guides. Review scores are mentioned, but the hotel’s own site is not quoted and the room types are unclear. You are not named.',score:'0 of 10 answers name you',src:'Cited instead: <b>booking.com list · travel guides · two review sites</b>'},
-     after:{n:7,state:'After 12 weeks · cited',a:'Guides now mention <mark>your hotel</mark> for views and quiet rooms, quoting your own page on anniversary stays and an interview with a travel magazine.',score:'7 of 10 answers name you · 1st most cited',src:'Your sources: <b>travelmag.gr feature, Jan 2027 · yourhotel.gr/anniversary-stays</b>'}}
+     after:{n:10,state:'After 12 weeks · cited',a:'Every answer mentions <mark>your hotel</mark> for views and quiet rooms, quoting your own page on anniversary stays and an interview with a travel magazine.',score:'10 of 10 answers name you · named in every answer',src:'Your sources: <b>travelmag.gr feature, Jan 2027 · yourhotel.gr/anniversary-stays</b>'}}
   ];
   var qi=0,si='before';
   var elBar=document.getElementById('askBar'),elState=document.getElementById('askState'),elQ=document.getElementById('askQ'),elA=document.getElementById('askA'),elScore=document.getElementById('askScore'),elSrc=document.getElementById('askSrc'),elBody=document.getElementById('askBody');
@@ -517,7 +524,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 84px}
     elBar.textContent=d.bar;elState.textContent=s.state;elQ.textContent=d.q;elA.innerHTML=s.a;
     elScore.innerHTML=s.score.replace(/(\d+ of 10)/,'<b>$1</b>');elSrc.innerHTML=s.src;
     elState.classList.toggle('swap',si==='after');
-    if(progressive&&!reduce&&scanArm){startFill(s.n)}else{stopFill();setAnswers(s.n)}
+    if(progressive&&!reduce&&scanArm){startFill()}else{stopFill();setAnswers(s.n)}
   }
   function render(animate,progressive){
     if(animate&&!reduce){elBody.classList.add('out');setTimeout(function(){paint(progressive);elBody.classList.remove('out')},200)} else paint(progressive);
